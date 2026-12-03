@@ -26,6 +26,7 @@ main{max-width:760px}
 #nav{position:fixed;left:0;top:0;bottom:0;width:320px;overflow-y:auto;background:var(--rail);
   padding:env(safe-area-inset-top,0px) 15px 0 max(15px,env(safe-area-inset-left,0px));font-size:smaller}
 #nav .mark{display:inline-block;margin:16px 0 4px;border:2px solid var(--fg);padding:3px 8px;font-weight:700;font-size:20px;letter-spacing:.06em}
+#nav .tagline{margin:6px 0 0}
 #nav ul{list-style:none;padding-left:10px}
 #nav > ul > li{font-weight:700;margin-bottom:2px}
 #nav ul ul{margin:0 0 2px;padding-left:10px}
@@ -65,6 +66,7 @@ ul.plain{list-style:none;padding-left:0;margin:.5em 0 1em}
 <body>
 <div id="nav" aria-label="Contents">
   <a class="mark" href="#top" aria-label="Back to top">JR</a>
+  <p class="tagline">Everything here starts from first principles.</p>
   <ul>
 <li><a href="#stories">Data stories</a><ul><li><a href="#cat-disruptions">Disruptions</a></li><li><a href="#cat-bets">Big supply bets</a></li><li><a href="#cat-history">History and models</a></li></ul></li>
 <li><a href="#tools">Tools</a><ul><li><a href="#cat-allocation">Allocation</a></li><li><a href="#cat-planning">Planning and timing</a></li><li><a href="#cat-inventory">Inventory and operations</a></li></ul></li>
