@@ -2,231 +2,243 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jevgeni Reusenmann · Resume</title>
 <meta name="description" content="Resume of Jevgeni Reusenmann: logistics network planning, cost and program management.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: one plain column that reads like the printed resume, tuned for reading on a phone. Single white look by choice. */
-:root{--bg:#ffffff;--ink:#111418;--text:#2c323b;--muted:#5f6773;--line:#e3e6eb;--page:#f3f5f8;--card:#ffffff;--accent:#1f4e8c;
-  --sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+:root{--page:#f3f5f8;--sheet:#ffffff;--ink:#111418;--text:#2c323b;--muted:#5f6773;--line:#e3e6eb;--accent:#1f4e8c;
+  --sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--rail:188px;color-scheme:light}
 *{box-sizing:border-box}
-body{background:var(--page);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--accent)}
-.page{max-width:880px;margin:0 auto;padding-block:40px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.btn{display:inline-block;margin-top:18px;padding:11px 18px;border-radius:10px;background:var(--accent);color:#ffffff;font-size:15px;font-weight:600;text-decoration:none}
-.btn:hover{filter:brightness(1.12)}
-.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.mail{margin:28px 0 0;text-align:center;font-size:16px;color:var(--text)}
-.mail a{user-select:text}
-.end{margin-top:40px;text-align:center}
-.topbar{display:flex;justify-content:flex-end}
-.topbar .btn{margin-top:0}
-header{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;border-top:4px solid var(--accent)}
-h1{margin:0;color:var(--ink);font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
-.contact{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px;color:var(--muted)}
-.contact a{text-decoration:none;user-select:text}
-.contact a:hover{text-decoration:underline}
-.role{margin:6px 0 0;color:var(--ink);font-size:19px;font-weight:500;line-height:1.4}
-.sum{margin:14px 0 0;max-width:68ch}
-h2{margin:44px 0 0;padding-left:4px;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.job,.rows,.skills{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 1px 2px rgba(17,20,24,.04)}
-.job{margin-top:14px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
-.top h3{margin:0;color:var(--ink);font-size:18px;font-weight:600;line-height:1.35}
-.date{color:var(--muted);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.co{margin:2px 0 0;color:var(--accent);font-weight:600}
-.co span{color:var(--muted);font-weight:400}
-ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}
-.job li{font-size:16px;line-height:1.55}
-li{padding-left:4px}
-li::marker{color:var(--muted)}
-strong{color:var(--ink);font-weight:600}
-.job .top h3{font-size:20px}
-.job>.top h3{display:flex;align-items:center;gap:12px}
-.logo{width:36px;height:36px;flex:none;border-radius:8px;border:1px solid var(--line);background:#ffffff;object-fit:contain}
-.logo.mono{display:grid;place-items:center;background:var(--ink);border-color:var(--ink);color:#ffffff;font-size:17px;font-weight:700}
-.rows .lg{display:flex;align-items:center;gap:10px;min-width:0}
-.logo.sm{width:28px;height:28px;border-radius:6px;font-size:12px}
-.rows .lg~.d{padding-left:38px}
-.roles{margin-top:14px;display:grid;gap:20px}
-.step .top h4{margin:0;color:var(--ink);font-size:17px;font-weight:600;line-height:1.35}
-.step .loc{margin:1px 0 0;color:var(--muted);font-size:15px}
-.multi .roles{gap:22px}
-.multi .step{position:relative;padding-left:22px}
-.multi .step::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
-.multi .step:first-child::before{background:var(--accent)}
-.multi .step:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:-18px;width:2px;background:var(--line)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:26px 30px 28px}
 
-.rows{list-style:none;margin:14px 0 0;gap:18px}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:0}
-.rows li+li{border-top:1px solid var(--line);padding-top:18px}
-.rows b{color:var(--ink);font-weight:600}
-.rows .d{grid-column:1/-1}
-.skills{margin:14px 0 0;display:grid;gap:16px}
-.skills p{margin:0}
-.skills b{display:block;color:var(--ink);font-weight:600}
-footer{margin-top:56px;color:var(--muted);font-size:14px}
-@media (max-width:900px){.job li{font-size:15.5px}}
-@media (max-width:480px){body{font-size:16.5px}h1{font-size:23px}.page{padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}h2{margin-top:36px}header,.job,.rows,.skills{padding:18px}}
-.contact{gap:2px 16px}
-.job>ul{margin-top:0}
-.sum,li{text-wrap:pretty}
+/* Header */
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;flex-wrap:wrap}
+h1{margin:0;color:var(--ink);font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.role{margin:2px 0 0;color:var(--ink);font-size:14.5px;font-weight:500}
+.contact{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:0 14px;font-size:13px;color:var(--muted)}
+.contact a{text-decoration:none}
+.contact a:hover{text-decoration:underline}
+.btn{display:inline-block;flex:none;padding:6px 12px;border-radius:6px;background:var(--accent);color:#ffffff;
+  font-size:13px;font-weight:600;line-height:1.4;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+.sum{margin:12px 0 0;max-width:78ch;text-wrap:pretty}
+
+/* Sections */
+section{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+h2{margin:0 0 8px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.4}
+strong{color:var(--ink);font-weight:600}
+.date{color:var(--muted);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Ledger rows: label on the left, details on the right */
+.ledger{margin:0}
+.row{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0 22px;padding:3px 0}
+.row dt{color:var(--ink);font-weight:600;font-size:13.5px}
+.row dd{margin:0;text-wrap:pretty}
+.row dd .date{margin-left:8px}
+.solved .row{padding:4px 0}
+
+/* Jobs */
+.job{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0 22px}
+.job+.job{margin-top:14px}
+.rail h3{margin:0;color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.4}
+.rail p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.body .roleblock+.roleblock{margin-top:10px}
+.rolehead{display:flex;justify-content:space-between;align-items:baseline;gap:2px 14px}
+h4{margin:0;min-width:0;color:var(--ink);font-size:14px;font-weight:600;line-height:1.4}
+.unit{color:var(--muted);font-size:13px;font-weight:400;white-space:nowrap}
+.nb{white-space:nowrap}
+ul{margin:4px 0 0;padding-left:16px}
+li{margin:0;padding-left:2px;line-height:1.45;text-wrap:pretty}
+li+li{margin-top:3px}
+li::marker{color:var(--muted)}
+
+/* Foot */
+.foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.foot a:not(.btn){font-size:13px}
+
+@media (max-width:680px){
+  body{font-size:14.5px}
+  .page{padding:12px 10px 28px}
+  .sheet{padding:18px 16px 20px}
+  .row,.job{grid-template-columns:minmax(0,1fr)}
+  .row{padding:5px 0}
+  .rail{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-bottom:3px}
+  .rolehead{flex-wrap:wrap}
+  .unit{margin-left:0;display:block}
+  .sum,.row dd,li{text-wrap:wrap}
+  .job+.job{margin-top:16px}
+}
+@media print{
+  body{background:#ffffff;font-size:10.5pt}
+  .page{max-width:none;padding:0}
+  .sheet{border:0;border-radius:0;padding:0}
+  .btn{display:none}
+  .job,.row{break-inside:avoid}
+}
 </style>
 </head>
 <body>
 <div class="page">
+<article class="sheet">
 
-  <div class="topbar"><a class="btn" href="https://lunarked.github.io/library/#stories">See my tools and data stories →</a></div>
-
-  <header>
-    <h1>Jevgeni Reusenmann</h1>
-    <p class="role">Logistics network planning, cost and program management</p>
-    <p class="contact"><span>Berlin, Germany</span><a href="https://www.linkedin.com/in/jreman/">linkedin.com/in/jreman</a></p>
-    <p class="sum">10+ years working out what volume, ramp and process changes do to a logistics network, and putting a cost and a date on the answer. Amazon, JD.com, Bose and Arburg, across Europe and the US. Hands-on in SQL, Power BI, SAP and Excel. Native German and English.</p>
+  <header class="head">
+    <div>
+      <h1>Jevgeni Reusenmann</h1>
+      <p class="role">Logistics network planning, cost and program management</p>
+      <p class="contact"><span>Berlin, Germany</span><a href="https://www.linkedin.com/in/jreman/">linkedin.com/in/jreman</a></p>
+    </div>
+    <a class="btn" href="https://lunarked.github.io/library/#stories">See my tools and data stories</a>
   </header>
+  <p class="sum">10+ years working out what volume, ramp and process changes do to a logistics network, and putting a cost and a date on the answer. Amazon, JD.com, Bose and Arburg, across Europe and the US. <span class="nb">Hands-on</span> in SQL, Power BI, SAP and Excel. Native German and English.</p>
 
-  <h2>Problems solved</h2>
-  <div class="job">
-    <ul>
-      <li><strong>Volume moving faster than contracted capacity.</strong> JD.com’s European delivery capacity through a monthly doubling across 80 hubs, with on-time delivery at 98%.</li>
-      <li><strong>Ramp-ups and program changes.</strong> Amazon launches from one site every 60 days to three go-lives a week, each change assessed for inbound lanes, docks and labor before release.</li>
-      <li><strong>One cost number leadership trusts.</strong> The supply chain reporting and budget plans Bose leadership decided on, plus cash-flow plans built with Finance.</li>
-      <li><strong>Regulation turned into cost.</strong> Transatlantic trade compliance at Arburg, and tariff and customs changes priced into landed cost for DarkChain’s brands.</li>
-      <li><strong>Risk flagged before it costs money.</strong> SQL alarms at Amazon and AI agents at DarkChain that warned of capacity gaps and shortages before they reached operations.</li>
-    </ul>
-  </div>
+  <section>
+    <h2>Problems solved</h2>
+    <dl class="ledger solved">
+      <div class="row"><dt>Volume moving faster than contracted capacity</dt><dd>JD.com’s European delivery capacity through a monthly doubling across 80 hubs, with <span class="nb">on-time</span> delivery at 98%.</dd></div>
+      <div class="row"><dt>Ramp-ups and program changes</dt><dd>Amazon launches from one site every 60 days to three <span class="nb">go-lives</span> a week, each change assessed for inbound lanes, docks and labor before release.</dd></div>
+      <div class="row"><dt>One cost number leadership trusts</dt><dd>The supply chain reporting and budget plans Bose leadership decided on, plus <span class="nb">cash-flow</span> plans built with Finance.</dd></div>
+      <div class="row"><dt>Regulation turned into cost</dt><dd>Transatlantic trade compliance at Arburg, and tariff and customs changes priced into landed cost for DarkChain’s brands.</dd></div>
+      <div class="row"><dt>Risk flagged before it costs money</dt><dd>SQL alarms at Amazon and AI agents at DarkChain that warned of capacity gaps and shortages before they reached operations.</dd></div>
+    </dl>
+  </section>
 
-  <h2>Experience</h2>
-
-  <div class="job">
-    <div class="top"><h3><span class="logo mono" aria-hidden="true">JD</span>JD.com</h3><span class="date">May 2026 – now</span></div>
-    <p class="co">Berlin</p>
-    <div class="roles">
-      <div class="step">
-        <div class="top"><h4>Capacity Planning and Delivery Operations Lead, Europe</h4></div>
-        <ul>
-          <li>Track weekly volume shifts through a <strong>monthly doubling of capacity</strong> and turn each one into station, fleet and carrier partner capacity across <strong>80 delivery hubs</strong>.</li>
-          <li>Run the change impact assessment for onboarding <strong>MediaMarkt’s 1,100 stores</strong>. Each wave is checked against partner capacity, cost per delivery and on-time risk before release.</li>
-          <li>On-time delivery holds at <strong>98%</strong>, with short-notice partner capacity below 5% of weekly volume.</li>
-          <li>Replacing site-by-site daily re-planning with one rule-based capacity model for <strong>3,000 direct labor</strong>, about 2,500 of it through contracted partners.</li>
-          <li>Report capacity, cost and partner performance to European leadership every two weeks, with partner comparisons that feed volume allocation and contract decisions.</li>
-        </ul>
+  <section>
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="rail"><h3>JD.com</h3><p>Berlin</p><p class="date">May 2026 – now</p></div>
+      <div class="body">
+        <div class="roleblock">
+          <div class="rolehead"><h4>Capacity Planning and Delivery Operations Lead, Europe</h4></div>
+          <ul>
+            <li>Track weekly volume shifts through a <strong>monthly doubling of capacity</strong> and turn each one into station, fleet and carrier partner capacity across <strong>80 delivery hubs</strong>.</li>
+            <li>Run the change impact assessment for onboarding <strong>MediaMarkt’s 1,100 stores</strong>. Each wave is checked against partner capacity, cost per delivery and <span class="nb">on-time</span> risk before release.</li>
+            <li><span class="nb">On-time</span> delivery holds at <strong>98%</strong>, with <span class="nb">short-notice</span> partner capacity below 5% of weekly volume.</li>
+            <li>Replacing <span class="nb">site-by-site</span> daily <span class="nb">re-planning</span> with one <span class="nb">rule-based</span> capacity model for <strong>3,000 direct labor</strong>, about 2,500 of it through contracted partners.</li>
+            <li>Report capacity, cost and partner performance to European leadership every two weeks, with partner comparisons that feed volume allocation and contract decisions.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="job">
-    <div class="top"><h3><span class="logo mono" aria-hidden="true">D</span>DarkChain</h3><span class="date">May 2025 – Apr 2026</span></div>
-    <p class="co">Berlin</p>
-    <div class="roles">
-      <div class="step">
-        <div class="top"><h4>Supply Chain Operations Lead</h4></div>
-        <ul>
-          <li>Ran demand planning, inventory health and supplier risk scoring for <strong>10 consumer hardware brands (200 SKUs)</strong> shipping from Asia into Amazon’s European and U.S. fulfillment networks.</li>
-          <li>Built landed cost reporting per SKU (product cost, freight, duty, fulfillment fees) on automated data pipelines, cutting manual reporting effort by <strong>80%</strong>.</li>
-          <li>Tracked tariff and customs rule changes and priced each one into landed cost before the next buy.</li>
-          <li>Built AI agents that flagged shortages and broken item data before they reached a purchase order.</li>
-        </ul>
+    <div class="job">
+      <div class="rail"><h3>DarkChain</h3><p>Berlin</p><p class="date">May 2025 – Apr 2026</p></div>
+      <div class="body">
+        <div class="roleblock">
+          <div class="rolehead"><h4>Supply Chain Operations Lead</h4></div>
+          <ul>
+            <li>Ran demand planning, inventory health and supplier risk scoring for <strong>10 consumer hardware brands (200 SKUs)</strong> shipping from Asia into Amazon’s European and U.S. fulfillment networks.</li>
+            <li>Built landed cost reporting per SKU (product cost, freight, duty, fulfillment fees) on automated data pipelines, cutting manual reporting effort by <strong>80%</strong>.</li>
+            <li>Tracked tariff and customs rule changes and priced each one into landed cost before the next buy.</li>
+            <li>Built AI agents that flagged shortages and broken item data before they reached a purchase order.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="job">
-    <div class="top"><h3><span class="logo mono" aria-hidden="true">A</span>Amazon</h3><span class="date">Jun 2021 – Jan 2025</span></div>
-    <p class="co">New York · Seattle</p>
-    <div class="roles">
-      <div class="step">
-        <div class="top"><h4>Sr. Program Manager, Network Planning &amp; Launch</h4></div>
-        <ul>
-          <li>Built the first capacity planning and inbound allocation model at <strong>15 nodes</strong>. It scaled without redesign to <strong>180 nodes, 1,800 transport lanes</strong> and 40M weekly customers.</li>
-          <li>Ran change control for every site opening across 1,000+ vendors, 80,000+ SKUs and a <strong>$60M monthly procurement budget</strong>.</li>
-          <li>Assessed each mid-launch change for its effect on inbound lanes, dock schedules and labor, with 50+ long-haul trucks through two dock doors per launch.</li>
-          <li>Took launch cadence <strong>from one site every 60 days to three go-lives a week</strong> and personally launched 23 of 146 locations across 12 U.S. states.</li>
-          <li>Planned middle mile transport capacity across U.S. and European markets and reported cost and delivery performance in monthly and quarterly business reviews.</li>
-        </ul>
+    <div class="job">
+      <div class="rail"><h3>Amazon</h3><p>New York, Seattle</p><p class="date">Jun 2021 – Jan 2025</p></div>
+      <div class="body">
+        <div class="roleblock">
+          <div class="rolehead"><h4>Sr. Program Manager, Network Planning &amp; Launch</h4></div>
+          <ul>
+            <li>Built the first capacity planning and inbound allocation model at <strong>15 nodes</strong>. It scaled without redesign to <strong>180 nodes, 1,800 transport lanes</strong> and 40M weekly customers.</li>
+            <li>Ran change control for every site opening across 1,000+ vendors, 80,000+ SKUs and a <strong>$60M monthly procurement budget</strong>.</li>
+            <li>Assessed each <span class="nb">mid-launch</span> change for its effect on inbound lanes, dock schedules and labor, with 50+ <span class="nb">long-haul</span> trucks through two dock doors per launch.</li>
+            <li>Took launch cadence <strong>from one site every 60 days to three <span class="nb">go-lives</span> a week</strong> and personally launched 23 of 146 locations across 12 U.S. states.</li>
+            <li>Planned middle mile transport capacity across U.S. and European markets and reported cost and delivery performance in monthly and quarterly business reviews.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="job multi">
-    <div class="top"><h3><span class="logo mono" aria-hidden="true">B</span>Bose</h3><span class="date">Jun 2018 – Jun 2021</span></div>
-    <p class="co">Boston</p>
-    <div class="roles">
-      <div class="step">
-        <div class="top"><h4>Global S&amp;OP and Supply Chain Reporting Lead</h4><span class="date">Dec 2019 – Jun 2021</span></div>
-        <p class="loc">Center of Excellence</p>
-        <ul>
-          <li>Owned the Power BI supply chain reporting and the quarterly and yearly budget plans leadership decided on, <strong>up to VP level</strong>.</li>
-          <li>Built cash-flow plans with Finance during COVID that tied every buy and delivery date to financing.</li>
-          <li>Ran the global S&amp;OP cycle across four divisions (<strong>900+ SKUs, 28 suppliers</strong>), turning supply and logistics constraints into scenarios and decision briefs.</li>
-          <li>Moved global planning from SAP APO to Kinaxis in <strong>120 days</strong>. Forecast error fell from 38% to 17%, freeing <strong>$150M</strong> of excess inventory.</li>
-        </ul>
-      </div>
-      <div class="step">
-        <div class="top"><h4>Global Supply &amp; Production Planner</h4><span class="date">Jun 2018 – Dec 2019</span></div>
-        <ul>
-          <li>Owned build plans against contract manufacturers in China, Mexico and Malaysia, and the ocean and air inbound flows behind them.</li>
-          <li>Cut excess inventory <strong>20%</strong> while holding fill rates above 95% and <strong>98.5% OTIF</strong> across 600+ SKUs.</li>
-          <li>Planned fixed-deadline programs, including U.S. military projects and FIFA World Cup installations, and secured 40+ week lead-time parts with Tier-1 suppliers.</li>
-          <li>Restarted global sales in <strong>30 days</strong> after a material defect stopped a $200M product line, with rework at 11 distribution centers in 11 countries.</li>
-        </ul>
+    <div class="job">
+      <div class="rail"><h3>Bose</h3><p>Boston</p><p class="date">Jun 2018 – Jun 2021</p></div>
+      <div class="body">
+        <div class="roleblock">
+          <div class="rolehead"><h4>Global S&amp;OP and Supply Chain Reporting Lead <span class="unit">Center of Excellence</span></h4><span class="date">Dec 2019 – Jun 2021</span></div>
+          <ul>
+            <li>Owned the Power BI supply chain reporting and the quarterly and yearly budget plans leadership decided on, <strong>up to VP level</strong>.</li>
+            <li>Built <span class="nb">cash-flow</span> plans with Finance during COVID that tied every buy and delivery date to financing.</li>
+            <li>Ran the global S&amp;OP cycle across four divisions (<strong>900+ SKUs, 28 suppliers</strong>), turning supply and logistics constraints into scenarios and decision briefs.</li>
+            <li>Moved global planning from SAP APO to Kinaxis in <strong>120 days</strong>. Forecast error fell from 38% to 17%, freeing <strong>$150M</strong> of excess inventory.</li>
+          </ul>
+        </div>
+        <div class="roleblock">
+          <div class="rolehead"><h4>Global Supply &amp; Production Planner</h4><span class="date">Jun 2018 – Dec 2019</span></div>
+          <ul>
+            <li>Owned build plans against contract manufacturers in China, Mexico and Malaysia, and the ocean and air inbound flows behind them.</li>
+            <li>Cut excess inventory <strong>20%</strong> while holding fill rates above 95% and <strong>98.5% OTIF</strong> across 600+ SKUs.</li>
+            <li>Planned <span class="nb">fixed-deadline</span> programs, including U.S. military projects and FIFA World Cup installations, and secured 40+ week <span class="nb">lead-time</span> parts with <span class="nb">Tier-1</span> suppliers.</li>
+            <li>Restarted global sales in <strong>30 days</strong> after a material defect stopped a $200M product line, with rework at 11 distribution centers in 11 countries.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="job">
-    <div class="top"><h3><span class="logo mono" aria-hidden="true">A</span>Arburg</h3><span class="date">Aug 2016 – Jun 2018</span></div>
-    <p class="co">Hartford, CT, USA</p>
-    <div class="roles">
-      <div class="step">
-        <div class="top"><h4>Production Planning and Inbound Logistics Manager</h4></div>
-        <ul>
-          <li>Owned transatlantic inbound flows from German HQ: air freight planning, Incoterms, customs, HTS classification, VAT and duty.</li>
-          <li>Calculated landed cost for every shipment into a <strong>$30M</strong> precision OEM department.</li>
-          <li>Ran the shop floor, a 10-person production team and the production schedule. Cut customer order lead time <strong>from 6 weeks to 3</strong>.</li>
-          <li>Set location-specific safety stock and BOM-driven material planning, <strong>tripling</strong> monthly retrofit throughput on the same shop floor.</li>
-        </ul>
+    <div class="job">
+      <div class="rail"><h3>Arburg</h3><p>Hartford, CT, USA</p><p class="date">Aug 2016 – Jun 2018</p></div>
+      <div class="body">
+        <div class="roleblock">
+          <div class="rolehead"><h4>Production Planning and Inbound Logistics Manager</h4></div>
+          <ul>
+            <li>Owned transatlantic inbound flows from German HQ: air freight planning, Incoterms, customs, HTS classification, VAT and duty.</li>
+            <li>Calculated landed cost for every shipment into a <strong>$30M</strong> precision OEM department.</li>
+            <li>Ran the shop floor, a <span class="nb">10-person</span> production team and the production schedule. Cut customer order lead time <strong>from 6 weeks to 3</strong>.</li>
+            <li>Set <span class="nb">location-specific</span> safety stock and <span class="nb">BOM-driven</span> material planning, <strong>tripling</strong> monthly retrofit throughput on the same shop floor.</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <h2>Education</h2>
-  <ul class="rows">
-    <li><b>Boston University</b><span class="date">2024</span><span class="d">M.Sc. Supply Chain Management</span></li>
-    <li><b>Cal State Long Beach</b><span class="date">2014 – 16</span><span class="d">M.Sc. coursework, credits moved to BU</span></li>
-    <li><b>TU Kaiserslautern</b><span class="date">2009 – 14</span><span class="d">B.Sc. Mechanical Engineering &amp; Business Management</span></li>
-  </ul>
+  <section>
+    <h2>Education</h2>
+    <dl class="ledger">
+      <div class="row"><dt>Boston University</dt><dd>M.Sc. Supply Chain Management<span class="date">2024</span></dd></div>
+      <div class="row"><dt>Cal State Long Beach</dt><dd>M.Sc. coursework, credits moved to BU<span class="date">2014 – 16</span></dd></div>
+      <div class="row"><dt>TU Kaiserslautern</dt><dd>B.Sc. Mechanical Engineering &amp; Business Management<span class="date">2009 – 14</span></dd></div>
+    </dl>
+  </section>
 
-  <h2>Certificates</h2>
-  <ul class="rows">
-    <li><b>Lean Six Sigma Green Belt</b><span class="date">2024</span><span class="d">Council of Six Sigma</span></li>
-    <li><b>Business Analytics</b><span class="date">2018</span><span class="d">Harvard Business School</span></li>
-    <li><b>SAP ECC/NetWeaver</b><span class="date">2017</span><span class="d">Certificate</span></li>
-  </ul>
+  <section>
+    <h2>Certificates</h2>
+    <dl class="ledger">
+      <div class="row"><dt>Lean Six Sigma Green Belt</dt><dd>Council of Six Sigma<span class="date">2024</span></dd></div>
+      <div class="row"><dt>Business Analytics</dt><dd>Harvard Business School<span class="date">2018</span></dd></div>
+      <div class="row"><dt>SAP ECC/NetWeaver</dt><dd>Certificate<span class="date">2017</span></dd></div>
+    </dl>
+  </section>
 
-  <h2>Skills</h2>
-  <div class="skills">
-    <p><b>Strong at</b> Logistics network and capacity planning, change impact assessment, cost and landed cost reporting, S&amp;OP, launch and ramp planning, trade compliance.</p>
-    <p><b>Tools</b> SQL, Power BI, Tableau, Excel, SAP S/4HANA (MM/PP/APO/IBP), Kinaxis RapidResponse, Anaplan, in-house TMS and routing tools at Amazon and JD.com, n8n, Claude.</p>
-    <p><b>Languages</b> German and English (native).</p>
-  </div>
+  <section>
+    <h2>Skills</h2>
+    <dl class="ledger">
+      <div class="row"><dt>Strong at</dt><dd>Logistics network and capacity planning, change impact assessment, cost and landed cost reporting, S&amp;OP, launch and ramp planning, trade compliance.</dd></div>
+      <div class="row"><dt>Tools</dt><dd>SQL, Power BI, Tableau, Excel, SAP S/4HANA (MM/PP/APO/IBP), Kinaxis RapidResponse, Anaplan, <span class="nb">in-house</span> TMS and routing tools at Amazon and JD.com, n8n, Claude.</dd></div>
+      <div class="row"><dt>Languages</dt><dd>German and English (native).</dd></div>
+    </dl>
+  </section>
 
-  <h2>Early career</h2>
-  <ul class="rows">
-    <li><b>i.am.plus</b><span class="date">2015 – 16</span><span class="d">Ran ML dataset training projects for a voice assistant.</span></li>
-    <li><b>Google</b><span class="date">2015</span><span class="d">Localized Ads recommender systems for the DACH Search team.</span></li>
-    <li><b>Apple</b><span class="date">2015</span><span class="d">Localized Siri for the Apple Music launch in DACH.</span></li>
-    <li><b>German Research Center for AI</b><span class="date">2013 – 14</span><span class="d">Research intern, Smart Factory and IoT sensors.</span></li>
-    <li><b>BorgWarner</b><span class="date">2013</span><span class="d">Manufacturing quality assurance.</span></li>
-  </ul>
+  <section>
+    <h2>Early career</h2>
+    <dl class="ledger">
+      <div class="row"><dt>i.am.plus</dt><dd>Ran ML dataset training projects for a voice assistant.<span class="date">2015 – 16</span></dd></div>
+      <div class="row"><dt>Google</dt><dd>Localized Ads recommender systems for the DACH Search team.<span class="date">2015</span></dd></div>
+      <div class="row"><dt>Apple</dt><dd>Localized Siri for the Apple Music launch in DACH.<span class="date">2015</span></dd></div>
+      <div class="row"><dt>German Research Center for AI</dt><dd>Research intern, Smart Factory and IoT sensors.<span class="date">2013 – 14</span></dd></div>
+      <div class="row"><dt>BorgWarner</dt><dd>Manufacturing quality assurance.<span class="date">2013</span></dd></div>
+    </dl>
+  </section>
 
-  <div class="end"><a class="btn" href="https://lunarked.github.io/library/#stories">See my tools and data stories →</a></div>
+  <footer class="foot">
+    <a class="btn" href="https://lunarked.github.io/library/#stories">See my tools and data stories</a>
+    <a href="https://www.linkedin.com/in/jreman/">LinkedIn</a>
+  </footer>
 
-  <p class="mail"><a href="https://www.linkedin.com/in/jreman/">LinkedIn</a></p>
-
+</article>
 </div>
-
 </body>
 </html>
