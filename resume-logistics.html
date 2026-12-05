@@ -40,10 +40,9 @@ strong{color:var(--ink);font-weight:600}
 /* Ledger rows: label on the left, details on the right */
 .ledger{margin:0}
 .row{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0 22px;padding:3px 0}
-.row dt{color:var(--ink);font-weight:600;font-size:13.5px}
+.row dt{color:var(--ink);font-weight:600;font-size:13.5px;white-space:nowrap}
 .row dd{margin:0;text-wrap:pretty}
-.row dd .date{margin-left:8px}
-.solved .row{padding:4px 0}
+.row dd .date{margin-left:8px;line-height:1}
 
 /* Jobs */
 .job{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:0 22px}
@@ -70,6 +69,7 @@ li::marker{color:var(--muted)}
   .sheet{padding:18px 16px 20px}
   .row,.job{grid-template-columns:minmax(0,1fr)}
   .row{padding:5px 0}
+  .row dt{white-space:normal}
   .rail{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-bottom:3px}
   .rolehead{flex-wrap:wrap}
   .unit{margin-left:0;display:block}
@@ -81,7 +81,8 @@ li::marker{color:var(--muted)}
   .page{max-width:none;padding:0}
   .sheet{border:0;border-radius:0;padding:0}
   .btn{display:none}
-  .job,.row{break-inside:avoid}
+  li,.row,.rolehead{break-inside:avoid}
+  h2,.rolehead{break-after:avoid}
 }
 </style>
 </head>
@@ -97,16 +98,16 @@ li::marker{color:var(--muted)}
     </div>
     <a class="btn" href="https://lunarked.github.io/library/#stories">See my tools and data stories</a>
   </header>
-  <p class="sum">10+ years working out what volume, ramp and process changes do to a logistics network, and putting a cost and a date on the answer. Amazon, JD.com, Bose and Arburg, across Europe and the US. <span class="nb">Hands-on</span> in SQL, Power BI, SAP and Excel. Native German and English.</p>
+  <p class="sum">10+ years working out what volume, ramp and process changes do to a logistics network, and putting a cost and a date on the answer. Amazon, JD.com, Bose and Arburg, across Europe and the U.S. <span class="nb">Hands-on</span> in SQL, Power BI, SAP and Excel. Native German and English.</p>
 
   <section>
     <h2>Problems solved</h2>
     <dl class="ledger solved">
-      <div class="row"><dt>Volume moving faster than contracted capacity</dt><dd>JD.com’s European delivery capacity through a monthly doubling across 80 hubs, with <span class="nb">on-time</span> delivery at 98%.</dd></div>
-      <div class="row"><dt>Ramp-ups and program changes</dt><dd>Amazon launches from one site every 60 days to three <span class="nb">go-lives</span> a week, each change assessed for inbound lanes, docks and labor before release.</dd></div>
-      <div class="row"><dt>One cost number leadership trusts</dt><dd>The supply chain reporting and budget plans Bose leadership decided on, plus <span class="nb">cash-flow</span> plans built with Finance.</dd></div>
-      <div class="row"><dt>Regulation turned into cost</dt><dd>Transatlantic trade compliance at Arburg, and tariff and customs changes priced into landed cost for DarkChain’s brands.</dd></div>
-      <div class="row"><dt>Risk flagged before it costs money</dt><dd>SQL alarms at Amazon and AI agents at DarkChain that warned of capacity gaps and shortages before they reached operations.</dd></div>
+      <div class="row"><dt>Volume outpacing capacity</dt><dd>JD.com capacity through a monthly doubling across 80 hubs, at 98% on time.</dd></div>
+      <div class="row"><dt>Ramp-ups and changes</dt><dd>Amazon launches from one site every 60 days to three <span class="nb">go-lives</span> a week.</dd></div>
+      <div class="row"><dt>One trusted cost number</dt><dd>Bose reporting, budget and <span class="nb">cash-flow</span> plans that leadership decided on.</dd></div>
+      <div class="row"><dt>Regulation turned into cost</dt><dd>Arburg trade compliance, and DarkChain tariff changes priced into landed cost.</dd></div>
+      <div class="row"><dt>Risk flagged early</dt><dd>Amazon SQL alarms and DarkChain AI agents that warned ahead of shortages.</dd></div>
     </dl>
   </section>
 
@@ -119,10 +120,10 @@ li::marker{color:var(--muted)}
           <div class="rolehead"><h4>Capacity Planning and Delivery Operations Lead, Europe</h4></div>
           <ul>
             <li>Track weekly volume shifts through a <strong>monthly doubling of capacity</strong> and turn each one into station, fleet and carrier partner capacity across <strong>80 delivery hubs</strong>.</li>
-            <li>Run the change impact assessment for onboarding <strong>MediaMarkt’s 1,100 stores</strong>. Each wave is checked against partner capacity, cost per delivery and <span class="nb">on-time</span> risk before release.</li>
+            <li>Run the change impact assessment for onboarding <strong>MediaMarkt’s 1,100 stores</strong>, checking each wave for partner capacity, cost per delivery and <span class="nb">on-time</span> risk.</li>
             <li><span class="nb">On-time</span> delivery holds at <strong>98%</strong>, with <span class="nb">short-notice</span> partner capacity below 5% of weekly volume.</li>
             <li>Replacing <span class="nb">site-by-site</span> daily <span class="nb">re-planning</span> with one <span class="nb">rule-based</span> capacity model for <strong>3,000 direct labor</strong>, about 2,500 of it through contracted partners.</li>
-            <li>Report capacity, cost and partner performance to European leadership every two weeks, with partner comparisons that feed volume allocation and contract decisions.</li>
+            <li>Report capacity, cost and partner performance to European leadership every two weeks. Partner comparisons feed volume allocation and contract decisions.</li>
           </ul>
         </div>
       </div>
@@ -217,7 +218,9 @@ li::marker{color:var(--muted)}
     <h2>Skills</h2>
     <dl class="ledger">
       <div class="row"><dt>Strong at</dt><dd>Logistics network and capacity planning, change impact assessment, cost and landed cost reporting, S&amp;OP, launch and ramp planning, trade compliance.</dd></div>
-      <div class="row"><dt>Tools</dt><dd>SQL, Power BI, Tableau, Excel, SAP S/4HANA (MM/PP/APO/IBP), Kinaxis RapidResponse, Anaplan, <span class="nb">in-house</span> TMS and routing tools at Amazon and JD.com, n8n, Claude.</dd></div>
+      <div class="row"><dt>ERP and planning</dt><dd>SAP S/4HANA (MM/PP/APO/IBP), Kinaxis RapidResponse, Anaplan.</dd></div>
+      <div class="row"><dt>Data and automation</dt><dd>SQL, Power BI, Tableau, Excel, n8n, Claude.</dd></div>
+      <div class="row"><dt>Transport</dt><dd><span class="nb">In-house</span> TMS and routing tools at Amazon and JD.com.</dd></div>
       <div class="row"><dt>Languages</dt><dd>German and English (native).</dd></div>
     </dl>
   </section>
@@ -228,7 +231,7 @@ li::marker{color:var(--muted)}
       <div class="row"><dt>i.am.plus</dt><dd>Ran ML dataset training projects for a voice assistant.<span class="date">2015 – 16</span></dd></div>
       <div class="row"><dt>Google</dt><dd>Localized Ads recommender systems for the DACH Search team.<span class="date">2015</span></dd></div>
       <div class="row"><dt>Apple</dt><dd>Localized Siri for the Apple Music launch in DACH.<span class="date">2015</span></dd></div>
-      <div class="row"><dt>German Research Center for AI</dt><dd>Research intern, Smart Factory and IoT sensors.<span class="date">2013 – 14</span></dd></div>
+      <div class="row"><dt>DFKI</dt><dd>German Research Center for AI. Intern, Smart Factory and IoT sensors.<span class="date">2013 – 14</span></dd></div>
       <div class="row"><dt>BorgWarner</dt><dd>Manufacturing quality assurance.<span class="date">2013</span></dd></div>
     </dl>
   </section>
