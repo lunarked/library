@@ -37,12 +37,12 @@ nav a:hover{border-color:var(--blue);color:var(--blue)}
 section{padding:28px 0 4px}
 section h2{font-size:22px;margin:0 0 2px}
 section .line{margin:0 0 14px;color:var(--soft);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,376px),376px));gap:20px 0;justify-content:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 16px;justify-content:start}
 @media(max-width:600px){.grid{justify-content:center}}
-.w{width:100%;max-width:376px;display:flex;flex-direction:column;align-items:center}
-.w .wy{width:100%;max-width:370px;margin:0 0 2px;font-size:14px;color:var(--soft)}
-.w iframe{display:block;width:400px;max-width:calc(100vw - 24px);height:290px;border:0;background:transparent;color-scheme:normal}
-.card{width:calc(100% - 12px);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.w{width:100%;height:100%;display:flex;flex-direction:column;align-items:center}
+.w .wy{width:100%;margin:0 0 6px;font-size:14px;color:var(--soft)}
+.w iframe{display:block;width:100%;height:300px;margin-top:auto;border:0;background:transparent;color-scheme:normal}
+.card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card .why{margin:0;padding:12px 14px;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line)}
 .card .why b{color:var(--ink);font-weight:600}
 .card iframe{display:block;width:100%;max-width:400px;height:400px;margin:0 auto;border:0;background:var(--card)}
@@ -79,7 +79,7 @@ const dark=root.dataset.theme==='dark'||(root.dataset.theme!=='light'&&matchMedi
 // Polymarket's widgets load on the live site. Inside the Claude preview, outside frames are blocked, so show the Dec 6 snapshot there.
 const live=/github\.io$/.test(location.hostname)||/[?&]widgets=1/.test(location.search);
 const widget=e=>{const u='https://embed.polymarket.com/market?event='+encodeURIComponent(e.s)+'&buttons=false&border=true'+(dark?'&theme=dark':'');
-  return `<iframe title="${esc(e.t)} (Polymarket)" src="${u}" width="400" height="290" loading="lazy" frameborder="0" allowtransparency="true"></iframe>`};
+  return `<iframe title="${esc(e.t)} (Polymarket)" src="${u}" width="100%" height="300" loading="lazy" frameborder="0" allowtransparency="true"></iframe>`};
 const fmtD=t=>new Date(t+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const snap=e=>`<div class="snap"><a href="https://polymarket.com/event/${esc(e.s)}">${esc(e.t)}</a>
   ${e.o.map((o,i)=>`<div class="top"><span class="tag">${esc(o.l)}</span><span class="${i?'tag':'pct'}">${Math.round(o.p*100)}%</span></div>${i?'':`<div class="track"><div class="fill" style="width:${Math.max(1,o.p*100)}%"></div></div>`}`).join('')}
