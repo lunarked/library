@@ -40,8 +40,8 @@ section .line{margin:0 0 14px;color:var(--soft);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 16px;justify-content:start}
 @media(max-width:600px){.grid{justify-content:center}}
 .w{width:100%;height:100%;display:flex;flex-direction:column;align-items:center}
-.w .wy{width:100%;margin:0 0 6px;font-size:14px;color:var(--soft)}
-.w iframe{display:block;width:100%;height:300px;margin-top:auto;border:0;background:transparent;color-scheme:normal}
+.w .wy{width:100%;margin:6px 0 0;font-size:14px;color:var(--soft)}
+.w iframe{display:block;width:100%;height:300px;border:0;background:transparent;color-scheme:normal}
 .card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card .why{margin:0;padding:12px 14px;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line)}
 .card .why b{color:var(--ink);font-weight:600}
@@ -84,7 +84,7 @@ const fmtD=t=>new Date(t+'T12:00:00Z').toLocaleDateString('en-US',{month:'short'
 const snap=e=>`<div class="snap"><a href="https://polymarket.com/event/${esc(e.s)}">${esc(e.t)}</a>
   ${e.o.map((o,i)=>`<div class="top"><span class="tag">${esc(o.l)}</span><span class="${i?'tag':'pct'}">${Math.round(o.p*100)}%</span></div>${i?'':`<div class="track"><div class="fill" style="width:${Math.max(1,o.p*100)}%"></div></div>`}`).join('')}
   <span class="close">Closes ${fmtD(e.end)} &middot; $${Math.round(e.vol).toLocaleString('en-US')} Vol.</span></div>`;
-const card=e=>live?`<div class="w"><p class="wy">${esc(e.why)}</p>${widget(e)}</div>`:`<div class="card">${snap(e)}<p class="why" style="border:0;padding-top:0">${esc(e.why)}</p></div>`;
+const card=e=>live?`<div class="w">${widget(e)}<p class="wy">${esc(e.why)}</p></div>`:`<div class="card">${snap(e)}<p class="why" style="border:0;padding-top:0">${esc(e.why)}</p></div>`;
 document.getElementById('list').innerHTML=CATS.map(c=>`<section id="cat-${c.id}"><h2>${esc(c.name)}</h2><p class="line">${esc(c.line)}</p><div class="grid">${c.ev.map(card).join('')}</div></section>`).join('');
 document.getElementById('nav').innerHTML=CATS.map(c=>`<a href="#cat-${c.id}">${esc(c.name)}</a>`).join('');
 document.getElementById('asof').textContent=live?'Live from Polymarket.':'Preview: odds from Nov 18 to Dec 6, 2026. The live site shows Polymarket’s own widgets with charts.';
