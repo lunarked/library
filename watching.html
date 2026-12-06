@@ -37,11 +37,11 @@ nav a:hover{border-color:var(--blue);color:var(--blue)}
 section{padding:28px 0 4px}
 section h2{font-size:22px;margin:0 0 2px}
 section .line{margin:0 0 14px;color:var(--soft);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card .why{margin:0;padding:12px 14px;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line)}
 .card .why b{color:var(--ink);font-weight:600}
-.card iframe{display:block;width:100%;height:420px;border:0;background:var(--card)}
+.card iframe{display:block;width:100%;max-width:400px;height:400px;margin:0 auto;border:0;background:var(--card)}
 .snap{padding:14px;display:grid;gap:8px}
 .snap a{font-weight:600;text-decoration:none;color:var(--ink)}
 .snap a:hover{color:var(--blue)}
@@ -74,8 +74,8 @@ const root=document.documentElement;
 const dark=root.dataset.theme==='dark'||(root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
 // Polymarket's widgets load on the live site. Inside the Claude preview, outside frames are blocked, so show the Dec 6 snapshot there.
 const live=/github\.io$/.test(location.hostname)||/[?&]widgets=1/.test(location.search);
-const widget=e=>{const u='https://embed.polymarket.com/market?event='+encodeURIComponent(e.s)+'&fit=true&buttons=false&border=true'+(dark?'&theme=dark':'');
-  return `<iframe title="${esc(e.t)} (Polymarket)" src="${u}" loading="lazy" frameborder="0" allowtransparency="true"></iframe>`};
+const widget=e=>{const u='https://embed.polymarket.com/market?event='+encodeURIComponent(e.s)+'&buttons=false&border=true'+(dark?'&theme=dark':'');
+  return `<iframe title="${esc(e.t)} (Polymarket)" src="${u}" width="400" height="400" loading="lazy" frameborder="0" allowtransparency="true"></iframe>`};
 const fmtD=t=>new Date(t+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const snap=e=>`<div class="snap"><a href="https://polymarket.com/event/${esc(e.s)}">${esc(e.t)}</a>
   ${e.o.map((o,i)=>`<div class="top"><span class="tag">${esc(o.l)}</span><span class="${i?'tag':'pct'}">${Math.round(o.p*100)}%</span></div>${i?'':`<div class="track"><div class="fill" style="width:${Math.max(1,o.p*100)}%"></div></div>`}`).join('')}
