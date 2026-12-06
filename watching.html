@@ -4,89 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Events I'm watching</title>
-<meta name="description" content="Open Polymarket questions that touch supply chains: shipping lanes, tariffs, chips, fuel, inflation and rates.">
+<meta name="description" content="Live Polymarket odds on questions that touch supply chains: shipping lanes, tariffs, chips, fuel, inflation and rates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain help-page, same as the home page.
-   IDEA: a watch list, each event a row with the crowd's odds as a bar.
-   PICTURE: the odds bars themselves, one per event.
-   COLOUR and TYPE: home page palette; Segoe UI then Times; one blue for bars.
-   LAYOUT: grey contents rail left, document column right; rail hidden on phones. */
-:root{color-scheme:light;
-  --bg:#ffffff; --fg:#000000; --rail:#f8f8f8; --note:#ffffdc;
-  --link:#0000ee; --visited:#551a8b; --hover:#1e8000; --rule:#000000; --soft:#555555;
-  --track:#e6e6e6; --bar:#2f5fd0;
-  --face:"Segoe UI","Times New Roman",Times,serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#141414; --fg:#ececec; --rail:#1d1d1d; --note:#3a3820;
-  --link:#8ab4ff; --visited:#c6a6ff; --hover:#6fd25a; --rule:#9a9a9a; --soft:#a8a8a8;
-  --track:#2c2c2c; --bar:#7fa2ff; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141414; --fg:#ececec; --rail:#1d1d1d; --note:#3a3820;
-  --link:#8ab4ff; --visited:#c6a6ff; --hover:#6fd25a; --rule:#9a9a9a; --soft:#a8a8a8;
-  --track:#2c2c2c; --bar:#7fa2ff; color-scheme:dark}
+/* VOICE: a trading-desk watch list, calm and tidy.
+   IDEA: a board of market cards, like a market terminal's watch list.
+   PICTURE: Polymarket's own live widgets, one card per event, with charts.
+   COLOUR and TYPE: light grey ground, white cards, one blue (#1652f0); Inter.
+   LAYOUT: sticky category bar, a grid of cards per category; one column on phones. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f4f6,#0f1318);--card:light-dark(#ffffff,#1a2029);--ink:light-dark(#111827,#e8edf3);
+  --soft:light-dark(#5b6472,#9aa5b4);--line:light-dark(#e3e6eb,#2a3240);--blue:light-dark(#1652f0,#6d93ff);
+  --track:light-dark(#e8ebf0,#2a3240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--face);font-size:16px;line-height:1.35;
-  margin:0;padding-block:8px 48px;padding-left:max(373px,env(safe-area-inset-left,0px));padding-right:max(23px,env(safe-area-inset-right,0px));overflow-x:clip}
-main{max-width:760px}
-#nav{position:fixed;left:0;top:0;bottom:0;width:320px;overflow-y:auto;background:var(--rail);
-  padding:env(safe-area-inset-top,0px) 15px 0 max(15px,env(safe-area-inset-left,0px));font-size:smaller}
-#nav .mark{display:inline-block;margin:16px 0 4px;border:2px solid var(--fg);padding:3px 8px;font-weight:700;font-size:20px;letter-spacing:.06em;color:var(--fg);text-decoration:none}
-#nav .tagline{margin:6px 0 0}
-#nav ul{list-style:none;padding-left:10px}
-#nav li{margin-bottom:2px}
-#nav a{color:var(--fg);text-decoration:none}
-#nav a:hover,#nav a:focus-visible{color:var(--hover)}
-.note{background:var(--note);padding:7px;font-size:smaller}
-h1{font-size:2em;margin:.67em 0 .3em;text-wrap:balance}
-.sub{margin:0 0 1em;color:var(--soft)}
-a{color:var(--link)}
-a:visited{color:var(--visited)}
-a:focus-visible{outline:2px solid var(--hover);outline-offset:1px}
-.cat{background:var(--rail);border-top:1px solid var(--rule);padding:6px 8px;margin:1.6em 0 .2em}
-.cat h2{margin:0;font-size:1.1em}
-.cat p{margin:2px 0 0;font-size:.85em;color:var(--soft)}
-.ev{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--track)}
-.ev .q{font-size:1em}
-.ev .why{grid-column:1;font-size:.85em;color:var(--soft);margin:0}
-.odds{grid-column:2;grid-row:1 / span 2;align-self:center}
-.odds .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.pct{font-size:1.5em;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tag{font-size:.8em;color:var(--soft);white-space:nowrap}
-.track{height:8px;background:var(--track);margin:3px 0 4px}
-.fill{height:100%;background:var(--bar);transition:width .6s ease}
-.close{font-size:.8em;color:var(--soft);white-space:nowrap}
-.foot{margin-top:2em;font-size:.85em;color:var(--soft)}
-.jump{display:none;font-size:.9em}
-@media (max-width:900px){
-  body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  #nav{display:none}
-  .jump{display:block}
-  h1{font-size:1.75em}
-}
-@media (max-width:560px){
-  .ev{grid-template-columns:minmax(0,1fr)}
-  .odds{grid-column:1;grid-row:auto}
-}
-@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 8px}
+.home{font-size:14px;color:var(--soft);text-decoration:none;font-weight:600}
+.home:hover{color:var(--blue)}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:0;color:var(--soft);max-width:66ch}
+.asof{margin:6px 0 0;font-size:14px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-top:16px}
+nav .row{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav a{flex:none;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+nav a:hover{border-color:var(--blue);color:var(--blue)}
+section{padding:28px 0 4px}
+section h2{font-size:22px;margin:0 0 2px}
+section .line{margin:0 0 14px;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .why{margin:0;padding:12px 14px;font-size:14px;color:var(--soft);border-bottom:1px solid var(--line)}
+.card .why b{color:var(--ink);font-weight:600}
+.card iframe{display:block;width:100%;height:400px;border:0;background:var(--card)}
+.snap{padding:14px;display:grid;gap:8px}
+.snap a{font-weight:600;text-decoration:none;color:var(--ink)}
+.snap a:hover{color:var(--blue)}
+.snap .top{display:flex;justify-content:space-between;align-items:baseline}
+.pct{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.tag{font-size:13px;color:var(--soft)}
+.track{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.fill{height:100%;background:var(--blue)}
+.close{font-size:13px;color:var(--soft)}
+footer{padding:32px 0 48px;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
-<div id="nav" aria-label="Contents">
-  <a class="mark" href="index.html" aria-label="Home">JR</a>
-  <p class="tagline">Events I'm watching</p>
-  <ul id="navlist"></ul>
+<div class="wrap">
+<header>
+  <a class="home" href="index.html">JR library</a>
+  <h1>Events I'm watching</h1>
+  <p class="lede">Open questions on Polymarket that touch supply chains. Each card shows the market's live odds: the crowd's chance that it happens.</p>
+  <p class="asof" id="asof"></p>
+</header>
 </div>
-
-<main id="top">
-<div class="note">Open questions on Polymarket that touch supply chains. The number is the market's price for "yes", read as the crowd's chance that it happens.</div>
-<h1>Events I'm watching</h1>
-<p class="sub" id="asof">Odds as of Dec 6, 2026.</p>
-<p class="jump" id="jump"></p>
-<div id="list"></div>
-<p class="foot">Odds come from Polymarket and move every day. Follow a link to see the live market. Nothing here is advice to bet.</p>
-</main>
-
+<nav aria-label="Categories"><div class="wrap"><div class="row" id="nav"></div></div></nav>
+<main class="wrap" id="list"></main>
+<footer class="wrap">Widgets and odds by Polymarket. Odds move every day. Nothing here is advice to bet.</footer>
 <script>
 {
 const CATS=[
@@ -125,35 +104,20 @@ const CATS=[
 ];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tag=p=>p>=70?'Likely':p<=30?'Unlikely':'Toss-up';
-const show=p=>p<1?'<1%':p>99?'>99%':Math.round(p)+'%';
-const row=(e,i)=>`<div class="ev" id="ev-${i}">
- <a class="q" href="https://polymarket.com/event/${esc(e.s)}">${esc(e.q)}</a>
- <p class="why">${esc(e.why)}</p>
- <div class="odds"><div class="top"><span class="pct">${show(e.p)}</span><span class="tag">${tag(e.p)}</span></div>
- <div class="track"><div class="fill" style="width:${Math.max(1,Math.min(100,e.p))}%"></div></div>
- <span class="close">Closes ${esc(e.c)}</span></div></div>`;
-let n=0;const all=[];
-document.getElementById('list').innerHTML=CATS.map(c=>`<div class="cat" id="cat-${c.id}"><h2>${esc(c.name)}</h2><p>${esc(c.line)}</p></div>`+c.ev.map(e=>{all.push(e);return row(e,n++)}).join('')).join('');
-document.getElementById('navlist').innerHTML=CATS.map(c=>`<li><a href="#cat-${c.id}">${esc(c.name)}</a></li>`).join('')+'<li><a href="index.html">Back to home</a></li>';
-document.getElementById('jump').innerHTML='Jump to: '+CATS.map(c=>`<a href="#cat-${c.id}">${esc(c.name)}</a>`).join(' &middot; ');
-
-// Live odds: where the browser may reach Polymarket's public API (the live site), refresh each bar.
-// A value changes only when exactly one market matches, so a failed or odd answer keeps the snapshot.
-const norm=t=>String(t||'').toLowerCase().replace(/[\u2013\u2014\u2212]/g,'-').replace(/[\s$\u2191\u2193]/g,'');
-const yesOf=m=>{try{const a=typeof m.outcomePrices==='string'?JSON.parse(m.outcomePrices):m.outcomePrices;const v=parseFloat(a&&a[0]);return v>=0&&v<=1?v*100:null}catch(_){return null}};
-const paint=(i,p)=>{const el=document.getElementById('ev-'+i);if(!el)return;
-  el.querySelector('.pct').textContent=show(p);el.querySelector('.tag').textContent=tag(p);
-  el.querySelector('.fill').style.width=Math.max(1,Math.min(100,p))+'%'};
-let live=0;
-const jobs=all.map((e,i)=>fetch('https://gamma-api.polymarket.com/events?slug='+encodeURIComponent(e.s))
- .then(r=>r.ok?r.json():null).then(d=>{
-  const ev=Array.isArray(d)?d[0]:null;if(!ev||!Array.isArray(ev.markets))return;
-  const open=ev.markets.filter(m=>!m.closed);
-  let hit=e.m?open.filter(m=>norm(m.groupItemTitle)===norm(e.m)):(open.length===1?open:[]);
-  if(hit.length!==1)return;const p=yesOf(hit[0]);if(p==null)return;paint(i,p);live++;
- }).catch(()=>{}));
-Promise.all(jobs).then(()=>{if(live){const t=new Date();
-  document.getElementById('asof').textContent=(live===all.length?'Live odds':'Live odds for '+live+' of '+all.length+' events (the rest as of Dec 6, 2026)')+', loaded '+t.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+'.'}});
+const root=document.documentElement;
+const dark=root.dataset.theme==='dark'||(root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+// Polymarket's widgets load on the live site. Inside the Claude preview, outside frames are blocked, so show the Dec 6 snapshot there.
+const live=/github\.io$/.test(location.hostname)||/[?&]widgets=1/.test(location.search);
+const widget=e=>{const u='https://embed.polymarket.com/market?event='+encodeURIComponent(e.s)+'&rotate=true&chart=true&volume=true&buttons=false&border=false&height=400&width=600&theme='+(dark?'dark':'light');
+  return `<iframe title="${esc(e.q)}" src="${u}" loading="lazy" allowtransparency="true"></iframe>`};
+const snap=e=>`<div class="snap"><a href="https://polymarket.com/event/${esc(e.s)}">${esc(e.q)}</a>
+  <div class="top"><span class="pct">${e.p}%</span><span class="tag">${tag(e.p)}</span></div>
+  <div class="track"><div class="fill" style="width:${Math.max(1,e.p)}%"></div></div>
+  <span class="close">Closes ${esc(e.c)}</span></div>`;
+const card=e=>live?`<div class="card"><p class="why"><b>${esc(e.q)}</b><br>${esc(e.why)}</p>${widget(e)}</div>`:`<div class="card">${snap(e)}<p class="why" style="border:0;padding-top:0">${esc(e.why)}</p></div>`;
+document.getElementById('list').innerHTML=CATS.map(c=>`<section id="cat-${c.id}"><h2>${esc(c.name)}</h2><p class="line">${esc(c.line)}</p><div class="grid">${c.ev.map(card).join('')}</div></section>`).join('');
+document.getElementById('nav').innerHTML=CATS.map(c=>`<a href="#cat-${c.id}">${esc(c.name)}</a>`).join('');
+document.getElementById('asof').textContent=live?'Live from Polymarket.':'Preview: odds as of Dec 6, 2026. The live site shows Polymarket’s own widgets with charts.';
 }
 </script>
 </body>
