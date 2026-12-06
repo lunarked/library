@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events I'm watching</title>
+<meta name="description" content="Open Polymarket questions that touch supply chains: shipping lanes, tariffs, chips, fuel, inflation and rates.">
+<style>
+/* VOICE: plain help-page, same as the home page.
+   IDEA: a watch list, each event a row with the crowd's odds as a bar.
+   PICTURE: the odds bars themselves, one per event.
+   COLOUR and TYPE: home page palette; Segoe UI then Times; one blue for bars.
+   LAYOUT: grey contents rail left, document column right; rail hidden on phones. */
+:root{color-scheme:light;
+  --bg:#ffffff; --fg:#000000; --rail:#f8f8f8; --note:#ffffdc;
+  --link:#0000ee; --visited:#551a8b; --hover:#1e8000; --rule:#000000; --soft:#555555;
+  --track:#e6e6e6; --bar:#2f5fd0;
+  --face:"Segoe UI","Times New Roman",Times,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141414; --fg:#ececec; --rail:#1d1d1d; --note:#3a3820;
+  --link:#8ab4ff; --visited:#c6a6ff; --hover:#6fd25a; --rule:#9a9a9a; --soft:#a8a8a8;
+  --track:#2c2c2c; --bar:#7fa2ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141414; --fg:#ececec; --rail:#1d1d1d; --note:#3a3820;
+  --link:#8ab4ff; --visited:#c6a6ff; --hover:#6fd25a; --rule:#9a9a9a; --soft:#a8a8a8;
+  --track:#2c2c2c; --bar:#7fa2ff; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--face);font-size:16px;line-height:1.35;
+  margin:0;padding-block:8px 48px;padding-left:max(373px,env(safe-area-inset-left,0px));padding-right:max(23px,env(safe-area-inset-right,0px));overflow-x:clip}
+main{max-width:760px}
+#nav{position:fixed;left:0;top:0;bottom:0;width:320px;overflow-y:auto;background:var(--rail);
+  padding:env(safe-area-inset-top,0px) 15px 0 max(15px,env(safe-area-inset-left,0px));font-size:smaller}
+#nav .mark{display:inline-block;margin:16px 0 4px;border:2px solid var(--fg);padding:3px 8px;font-weight:700;font-size:20px;letter-spacing:.06em;color:var(--fg);text-decoration:none}
+#nav .tagline{margin:6px 0 0}
+#nav ul{list-style:none;padding-left:10px}
+#nav li{margin-bottom:2px}
+#nav a{color:var(--fg);text-decoration:none}
+#nav a:hover,#nav a:focus-visible{color:var(--hover)}
+.note{background:var(--note);padding:7px;font-size:smaller}
+h1{font-size:2em;margin:.67em 0 .3em;text-wrap:balance}
+.sub{margin:0 0 1em;color:var(--soft)}
+a{color:var(--link)}
+a:visited{color:var(--visited)}
+a:focus-visible{outline:2px solid var(--hover);outline-offset:1px}
+.cat{background:var(--rail);border-top:1px solid var(--rule);padding:6px 8px;margin:1.6em 0 .2em}
+.cat h2{margin:0;font-size:1.1em}
+.cat p{margin:2px 0 0;font-size:.85em;color:var(--soft)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--track)}
+.ev .q{font-size:1em}
+.ev .why{grid-column:1;font-size:.85em;color:var(--soft);margin:0}
+.odds{grid-column:2;grid-row:1 / span 2;align-self:center}
+.odds .top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.pct{font-size:1.5em;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:.8em;color:var(--soft);white-space:nowrap}
+.track{height:8px;background:var(--track);margin:3px 0 4px}
+.fill{height:100%;background:var(--bar);transition:width .6s ease}
+.close{font-size:.8em;color:var(--soft);white-space:nowrap}
+.foot{margin-top:2em;font-size:.85em;color:var(--soft)}
+.jump{display:none;font-size:.9em}
+@media (max-width:900px){
+  body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  #nav{display:none}
+  .jump{display:block}
+  h1{font-size:1.75em}
+}
+@media (max-width:560px){
+  .ev{grid-template-columns:minmax(0,1fr)}
+  .odds{grid-column:1;grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div id="nav" aria-label="Contents">
+  <a class="mark" href="index.html" aria-label="Home">JR</a>
+  <p class="tagline">Events I'm watching</p>
+  <ul id="navlist"></ul>
+</div>
+
+<main id="top">
+<div class="note">Open questions on Polymarket that touch supply chains. The number is the market's price for "yes", read as the crowd's chance that it happens.</div>
+<h1>Events I'm watching</h1>
+<p class="sub" id="asof">Odds as of Dec 6, 2026.</p>
+<p class="jump" id="jump"></p>
+<div id="list"></div>
+<p class="foot">Odds come from Polymarket and move every day. Follow a link to see the live market. Nothing here is advice to bet.</p>
+</main>
+
+<script>
+{
+const CATS=[
+ {id:'shipping',name:'Ocean shipping',line:'Lanes that set lead times between Asia, Europe and the US.',ev:[
+  {q:'Suez Canal traffic above 44 ships a day on Jan 31?',p:56,c:'Jan 31, 2027',why:'Most Asia to Europe container freight uses this canal.',s:'7-day-average-ship-traffic-through-the-suez-canal-on-january-31',m:'44+'},
+  {q:'Red Sea (Bab el-Mandeb) back to 30+ ships a day by Dec 31?',p:68,c:'Dec 31, 2026',why:'The southern entry to the Suez route.',s:'highest-7-day-average-ship-traffic-through-the-bab-el-mandeb-strait-by-december-31',m:'30+'},
+  {q:'Strait of Hormuz traffic back to normal by end of 2027?',p:33,c:'Dec 31, 2027',why:'A large share of the world\'s oil and LNG passes here.',s:'strait-of-hormuz-traffic-returns-to-normal-byptptpt',m:'December 31, 2027'}]},
+ {id:'trade',name:'Trade and tariffs',line:'What imported parts and goods cost when they land.',ev:[
+  {q:'US tariff on China at 5 to 15% on Dec 31?',p:92,c:'Dec 30, 2026',why:'Sets the landed cost of most electronics from China.',s:'us-tariff-rate-on-china-on-december-31-2026',m:'5-15%'},
+  {q:'US trade deficit for 2026 between $900B and $1T?',p:51,c:'Apr 30, 2027',why:'A rough read of import volume through US ports and DCs.',s:'us-trade-deficit-in-2026',m:'900B-1T'},
+  {q:'US duty on Canadian aluminum above 40% at end of 2027?',p:62,c:'Dec 31, 2027',why:'Raw material cost for enclosures, cans and car parts.',s:'section-232-rate-on-canadian-primary-aluminum',m:'>40-50%'},
+  {q:'US and Canada deal to cut tariffs by end of 2027?',p:62,c:'Dec 30, 2027',why:'Cross-border supply chains in autos and metals.',s:'us-canada-deal-to-cut-section-338-tariffs-by-december-30-2027',m:''}]},
+ {id:'chips',name:'Electronics and chips',line:'Memory and chip supply behind every hardware bill of materials.',ev:[
+  {q:'Micron beats earnings on Dec 17?',p:80,c:'Dec 17, 2026',why:'Memory prices move the BOM cost of most devices.',s:'mu-quarterly-earnings-nongaap-eps-12-17-2026-39pt37',m:''},
+  {q:'Micron NAND revenue above $16B this quarter?',p:83,c:'Late Dec 2026',why:'Flash storage demand and pricing.',s:'will-micron-q1-nand-revenue-be-above',m:'$16.0B'},
+  {q:'Nvidia ships AI chips to China again by Jun 30, 2027?',p:46,c:'Jun 30, 2027',why:'Who gets scarce chips, and where they can ship.',s:'nvidia-resumes-china-ai-chip-shipments-by',m:'June 30, 2027'},
+  {q:'MATCH Act (chip tool export limits) becomes law by end of 2027?',p:56,c:'Dec 31, 2027',why:'Limits on tools that fabs in China can buy.',s:'china-chip-manufacturing-export-restrictions-match-act-become-law-byptptpt',m:'December 31, 2027'}]},
+ {id:'energy',name:'Energy and fuel',line:'Diesel and bunker fuel are a big part of freight cost.',ev:[
+  {q:'Oil (WTI) dips to $80 in December?',p:74,c:'Dec 31, 2026',why:'Feeds diesel and freight surcharges.',s:'what-price-will-wti-hit-in-december-2026',m:'80'},
+  {q:'Oil hits a new all-time high by end of 2027?',p:30,c:'Dec 31, 2027',why:'The 2008 high was about $147 a barrel.',s:'crude-oil-all-time-high-by',m:'December 31, 2027'}]},
+ {id:'europe',name:'Germany and Europe',line:'Where I live and work.',ev:[
+  {q:'ECB raises rates in December?',p:98,c:'Dec 2026',why:'Cost of holding inventory in euros.',s:'ecb-interest-rates-december-2026',m:'25 bps increase'},
+  {q:'ECB raises rates again in March?',p:50,c:'Mar 2027',why:'Whether that cost keeps rising.',s:'ecb-interest-rates-march-2027',m:'25 bps increase'},
+  {q:'Germany Q4 GDP growth at 1.9% or more?',p:55,c:'Early 2027',why:'Industrial demand in Europe\'s largest economy.',s:'germany-gdp-growth-in-q4-2026',m:'1.9%+'},
+  {q:'IEA asks Germany to release oil stocks by Dec 31?',p:12,c:'Dec 31, 2026',why:'A sign of a real fuel shortage.',s:'iea-asks-germany-to-release-oil-stocks-byptptpt',m:'December 31'},
+  {q:'EU emergency diesel stocks above 35M tonnes at year end?',p:49,c:'Dec 31, 2026',why:'How much buffer trucking has if supply breaks.',s:'eu-emergency-diesel-stocks-end-of-december-2026',m:'35M+'}]},
+ {id:'retail',name:'Retail and e-commerce',line:'How much the largest e-commerce network keeps building.',ev:[
+  {q:'Amazon guides 2027 capex above $265B?',p:93,c:'Early 2027',why:'Spend on data centers, warehouses and transport.',s:'amazon-2027-capex-guidance-above',m:'$265B'},
+  {q:'Amazon worth $2.5T to $3T at end of 2026?',p:66,c:'Dec 31, 2026',why:'How investors rate the retail and logistics business.',s:'amazons-market-cap-end-of-2026',m:'$2.5T-$3.0T'}]},
+ {id:'rates',name:'Inflation and rates',line:'What drives demand, prices and the cost of carrying stock.',ev:[
+  {q:'US November CPI at 3.7% a year?',p:43,c:'Dec 10, 2026',why:'Price pressure on goods and freight.',s:'november-inflation-us-annual',m:'3.7%'},
+  {q:'US November CPI at -0.1% for the month?',p:36,c:'Dec 10, 2026',why:'Whether prices are cooling month to month.',s:'november-inflation-us-monthly',m:'-0.1%'},
+  {q:'Eurozone inflation for 2026 at 3.1% or more?',p:94,c:'Jan 2027',why:'Price pressure in the euro area.',s:'eurozone-2026-annual-inflation',m:'3.1%+'},
+  {q:'Fed raises rates in January?',p:54,c:'Jan 2027',why:'Cost of holding inventory in dollars.',s:'fed-decision-in-january-20260729233815502',m:'25 bps increase'},
+  {q:'US recession by end of 2027?',p:38,c:'Dec 31, 2027',why:'The demand signal behind build and stock plans.',s:'us-recession-by-end-of-2027-20260807185409760',m:''}]}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=p=>p>=70?'Likely':p<=30?'Unlikely':'Toss-up';
+const show=p=>p<1?'<1%':p>99?'>99%':Math.round(p)+'%';
+const row=(e,i)=>`<div class="ev" id="ev-${i}">
+ <a class="q" href="https://polymarket.com/event/${esc(e.s)}">${esc(e.q)}</a>
+ <p class="why">${esc(e.why)}</p>
+ <div class="odds"><div class="top"><span class="pct">${show(e.p)}</span><span class="tag">${tag(e.p)}</span></div>
+ <div class="track"><div class="fill" style="width:${Math.max(1,Math.min(100,e.p))}%"></div></div>
+ <span class="close">Closes ${esc(e.c)}</span></div></div>`;
+let n=0;const all=[];
+document.getElementById('list').innerHTML=CATS.map(c=>`<div class="cat" id="cat-${c.id}"><h2>${esc(c.name)}</h2><p>${esc(c.line)}</p></div>`+c.ev.map(e=>{all.push(e);return row(e,n++)}).join('')).join('');
+document.getElementById('navlist').innerHTML=CATS.map(c=>`<li><a href="#cat-${c.id}">${esc(c.name)}</a></li>`).join('')+'<li><a href="index.html">Back to home</a></li>';
+document.getElementById('jump').innerHTML='Jump to: '+CATS.map(c=>`<a href="#cat-${c.id}">${esc(c.name)}</a>`).join(' &middot; ');
+
+// Live odds: where the browser may reach Polymarket's public API (the live site), refresh each bar.
+// A value changes only when exactly one market matches, so a failed or odd answer keeps the snapshot.
+const norm=t=>String(t||'').toLowerCase().replace(/[\u2013\u2014\u2212]/g,'-').replace(/[\s$\u2191\u2193]/g,'');
+const yesOf=m=>{try{const a=typeof m.outcomePrices==='string'?JSON.parse(m.outcomePrices):m.outcomePrices;const v=parseFloat(a&&a[0]);return v>=0&&v<=1?v*100:null}catch(_){return null}};
+const paint=(i,p)=>{const el=document.getElementById('ev-'+i);if(!el)return;
+  el.querySelector('.pct').textContent=show(p);el.querySelector('.tag').textContent=tag(p);
+  el.querySelector('.fill').style.width=Math.max(1,Math.min(100,p))+'%'};
+let live=0;
+const jobs=all.map((e,i)=>fetch('https://gamma-api.polymarket.com/events?slug='+encodeURIComponent(e.s))
+ .then(r=>r.ok?r.json():null).then(d=>{
+  const ev=Array.isArray(d)?d[0]:null;if(!ev||!Array.isArray(ev.markets))return;
+  const open=ev.markets.filter(m=>!m.closed);
+  let hit=e.m?open.filter(m=>norm(m.groupItemTitle)===norm(e.m)):(open.length===1?open:[]);
+  if(hit.length!==1)return;const p=yesOf(hit[0]);if(p==null)return;paint(i,p);live++;
+ }).catch(()=>{}));
+Promise.all(jobs).then(()=>{if(live){const t=new Date();
+  document.getElementById('asof').textContent=(live===all.length?'Live odds':'Live odds for '+live+' of '+all.length+' events (the rest as of Dec 6, 2026)')+', loaded '+t.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})+'.'}});
+}
+</script>
+</body>
+</html>
