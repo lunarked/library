@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tool: Weekly capacity review</title>
+<meta name="description" content="18 months of board and system demand against what three contract manufacturers can build and test. Find the bottleneck, move volume, buy only the capacity that pays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF1F3; --surface:#FFFFFF; --ink:#141B22; --muted:#5B6873; --line:#D3DAE0; --track:#E4E9ED;
+  --accent:#1F5FA8; --accent-soft:#DCE8F6; --late:#C8322A; --late-soft:#F8DEDB; --warn:#B87406; --ok:#2C8A55;
+  --h1:#E4E9ED; --h2:#BFD3EA; --h3:#6E9BCF; --h4:#C8322A;
+  --c0:#3C9BC2; --c1:#7E6BC4; --c2:#D9A21B;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0E1318; --surface:#161D24; --ink:#E5EBF0; --muted:#94A2AD; --line:#2A353F; --track:#1E2730;
+  --accent:#6FA8EA; --accent-soft:#1B2B40; --late:#F06A5F; --late-soft:#3A1D1B; --warn:#E8A93A; --ok:#5CC98A;
+  --h1:#1E2730; --h2:#23405F; --h3:#3F78B8; --h4:#F06A5F;
+  --c0:#5BB6DB; --c1:#A08FE6; --c2:#E2B23C; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 56px;display:flex;flex-direction:column;gap:16px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;gap:12px;font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top a{text-decoration:none}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5.6vw,54px);line-height:.98;margin:2px 0 0;text-transform:uppercase}
+.lede{margin:6px 0 0;color:var(--muted);max-width:70ch}
+h2{font-family:var(--f-display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 2px;line-height:1.1}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.row{display:grid;gap:16px}
+.r2{grid-template-columns:1fr 1.6fr}.r3{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:860px){.r2,.r3,.dec{grid-template-columns:1fr!important}}
+.scen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scen span{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.scen button{font:inherit;font-weight:600;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.scen button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dec{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:14px}
+.card.red{border-top-color:var(--late)}.card.ok{border-top-color:var(--ok)}
+.card .k{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .v{font-family:var(--f-display);font-weight:700;font-size:25px;line-height:1.05;margin:6px 0}
+.card .d{font-size:13.5px;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+svg .lbl{font-family:var(--f-body);font-size:13px;fill:var(--ink)}
+svg .big{font-family:var(--f-display);font-weight:700;font-size:20px;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.gate{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13.5px}
+@media (max-width:860px){.gate{grid-template-columns:1fr 1fr}}
+.gate div{border-left:3px solid var(--ok);padding:2px 0 2px 10px}
+.gate div.w{border-left-color:var(--warn)}
+.gate b{display:block;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 12px var(--f-mono);color:var(--muted)}
+.flow b{background:var(--track);color:var(--ink);font-weight:500;padding:5px 10px;border-radius:5px}
+.note{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Tool · Capacity planning · Synthetic data</span><a href="../index.html">Supply chain library</a></div>
+  <div>
+    <h1>Weekly capacity review</h1>
+    <p class="lede">18 months of board and system demand against what three contract manufacturers can build and test. Every week the same three calls: where is the wall, what volume moves, what capacity is worth buying.</p>
+  </div>
+
+  <div class="scen" id="scen"><span>This week's scenario</span></div>
+
+  <div class="dec" id="dec"></div>
+
+  <div class="row r2">
+    <div class="panel">
+      <h2>Revenue that cannot ship</h2>
+      <p class="sub">Next 18 months, before and after this week's plan.</p>
+      <div id="risk"></div>
+    </div>
+    <div class="panel">
+      <h2 id="heroT">The bottleneck</h2>
+      <p class="sub" id="heroS"></p>
+      <div id="hero"></div>
+      <div class="legend"><span><i style="background:var(--line)"></i>Load today</span><span><i style="background:var(--late)"></i>Load above capacity</span><span><i style="background:var(--ink)"></i>Capacity</span><span><i style="background:var(--accent)"></i>Load and capacity after plan</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Load by contract manufacturer and resource</h2>
+    <p class="sub">Each cell is one week. Top: current CM commits. Bottom: recommended loading plus new capacity.</p>
+    <div id="heat"></div>
+    <div class="legend"><span><i style="background:var(--h1)"></i>Under 70%</span><span><i style="background:var(--h2)"></i>70 to 85%</span><span><i style="background:var(--h3)"></i>85 to 100%</span><span><i style="background:var(--h4)"></i>Over capacity</span></div>
+  </div>
+
+  <div class="row r3">
+    <div class="panel"><h2>Volume move</h2><p class="sub" id="moveS"></p><div id="move"></div></div>
+    <div class="panel"><h2>Where capex pays</h2><p class="sub">Margin unlocked per $1 spent, one extra cell each. Bought cells in blue.</p><div id="capex"></div></div>
+    <div class="panel"><h2>What changed since last week</h2><p class="sub" id="bridgeS"></p><div id="bridge"></div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Input checks before the plan runs</h2>
+    <div class="gate" id="gate"></div>
+  </div>
+
+  <div class="panel">
+    <div class="flow"><b>18-month forecast</b>+<b>SKU to route map</b>+<b>CM commits</b>+<b>Yields</b>+<b>NPI builds</b>→<b>Check</b>→<b>Load</b>→<b>Rebalance</b>→<b>Capex test</b>→<b>Decisions</b></div>
+    <p class="note" style="margin:10px 0 0">How it works: demand is divided by yield, mapped to hours on four resources (SMT, board test, system build, rack test) and loaded on each CM. Rebalancing moves volume only between CMs qualified for that product (CM-C qualifies for racks in week 30). Capex adds one cell (120 hours a week, online 10 weeks after order) at a time and keeps it only if it pays back within 26 weeks, with at most 3 new cells per resource at each site (floor space). A recovered unit is worth 25% of its 70% margin, because most short revenue slips a quarter rather than disappearing. NPI builds hold 300 rack test hours a week at CM-B in weeks 10 to 24. All numbers are synthetic.</p>
+  </div>
+</div>
+
+<script>
+const W=78, CELL=120, MARGIN=.7, LEAD=10, PAYBACK=26, KEEP=.25;
+const R=['SMT','Board test','System build','Rack test'];
+const CM=['CM-A','CM-B','CM-C'];
+const P=[
+  {n:'Rack system',u:'racks',price:3.2e6,y:.92,h:[0,0,4,12],split:[.3,.7,0]},
+  {n:'GPU baseboard',u:'boards',price:180e3,y:.96,h:[.6,.6,0,0],split:[.4,.4,.2]},
+  {n:'Compute tray',u:'trays',price:60e3,y:.97,h:[.3,.4,1,0],split:[.3,.5,.2]},
+  {n:'Network switch',u:'switches',price:30e3,y:.98,h:[.3,.2,.5,0],split:[.5,0,.5]}
+];
+const CELLS=[[12,14,20,7],[10,13,22,8],[10,11,16,2]];
+const COST=[3e6,1.2e6,.8e6,2e6];
+const SC={
+  base:{t:'Base plan'},
+  pull:{t:'BU demand +30% from W6',pull:1.3},
+  out:{t:'CM-A rack test down 6 wks',out:true},
+  yld:{t:'Rack yield drops to 85%',rackY:.85}
+};
+const s=w=>1/(1+Math.exp(-(w-30)/8));
+function demand(p,w,o){
+  let d=[50+115*s(w),1500+900*w/77,3000+1500*s(w),2000+150*Math.sin(w/6)][p];
+  if(p===0&&o.rackMul)d*=o.rackMul;
+  if(o.pull&&(p===0||p===2)&&w>=5)d*=o.pull;
+  return d;
+}
+function yld(p,o){return p===0&&o.rackY?o.rackY:P[p].y}
+function qual(p,c,w){return P[p].split[c]>0||(p===0&&c===2&&w>=29)}
+function cap(c,r,w,o,extra){
+  let x=CELLS[c][r]+(extra&&w>=LEAD?extra[c][r]:0), h=x*CELL;
+  if(o.npi!==false&&c===1&&r===3&&w>=9&&w<24)h-=300;
+  if(o.out&&c===0&&r===3&&w>=19&&w<25)h*=.4;
+  return Math.max(h,0);
+}
+function run(o,mode,extra){
+  const load=[],capa=[],alloc=[],lost=Array(W).fill(0);
+  for(let w=0;w<W;w++){
+    const L=CM.map(()=>R.map(()=>0)),C=CM.map((_,c)=>R.map((_,r)=>cap(c,r,w,o,extra))),A=P.map(()=>CM.map(()=>0));
+    if(mode==='commit'){
+      P.forEach((p,i)=>{const q=demand(i,w,o)/yld(i,o);CM.forEach((_,c)=>{A[i][c]=q*p.split[c];p.h.forEach((h,r)=>L[c][r]+=A[i][c]*h)})});
+      P.forEach((p,i)=>CM.forEach((_,c)=>{if(!A[i][c])return;let f=1;p.h.forEach((h,r)=>{if(h&&L[c][r]>C[c][r])f=Math.min(f,C[c][r]/L[c][r])});lost[w]+=A[i][c]*(1-f)*yld(i,o)*p.price}));
+    }else{
+      const N=40;
+      for(let k=0;k<N;k++)P.forEach((p,i)=>{
+        const ch=demand(i,w,o)/yld(i,o)/N;let best=-1,bv=1e9;
+        CM.forEach((_,c)=>{if(!qual(i,c,w))return;let m=0;p.h.forEach((h,r)=>{if(h)m=Math.max(m,(L[c][r]+ch*h)/(C[c][r]||1e-9))});if(m<bv){bv=m;best=c}});
+        if(best<0||bv>1.0001){lost[w]+=ch*yld(i,o)*p.price;return}
+        A[i][best]+=ch;p.h.forEach((h,r)=>L[best][r]+=ch*h);
+      });
+    }
+    load.push(L);capa.push(C);alloc.push(A);
+  }
+  return {load,capa,alloc,lost,tot:lost.reduce((a,b)=>a+b,0)};
+}
+function plan(o){
+  const commit=run(o,'commit'),moved=run(o,'opt');
+  const extra=CM.map(()=>R.map(()=>0));let cur=moved,rank=null,spend=0;const bought=[];
+  for(let it=0;it<10;it++){
+    const cand=[];
+    CM.forEach((_,c)=>R.forEach((_,r)=>{if(extra[c][r]>=3)return;extra[c][r]++;const t=run(o,'opt',extra);extra[c][r]--;const gain=(cur.tot-t.tot)*MARGIN*KEEP;cand.push({c,r,gain,roi:gain/COST[r],res:t})}));
+    if(!rank)rank=cand.map(x=>({c:x.c,r:x.r,roi:x.roi}));
+    cand.sort((a,b)=>b.roi-a.roi);const b=cand[0];if(!b)break;
+    const pay=b.gain>0?COST[b.r]/(b.gain/(W-LEAD)):1e9;
+    if(pay>PAYBACK)break;
+    extra[b.c][b.r]++;spend+=COST[b.r];bought.push({c:b.c,r:b.r,pay});cur=b.res;
+  }
+  return {commit,moved,final:cur,extra,rank,spend,bought};
+}
+const rl=r=>r===0?'SMT':R[r].toLowerCase();
+const $=id=>document.getElementById(id);
+const m$=v=>v>=1e9?'$'+(v/1e9).toFixed(1)+'B':v>=1e6?'$'+Math.round(v/1e6)+'M':v>=1e3?'$'+Math.round(v/1e3)+'k':'$0';
+const svg=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const wk=w=>'W'+(w+1);
+
+function render(key){
+  const o=SC[key],pl=plan(o),{commit,moved,final,extra}=pl;
+  // bottleneck: most overload hours under current commits
+  let bn={c:0,r:0,v:-1};
+  CM.forEach((_,c)=>R.forEach((_,r)=>{let v=0;for(let w=0;w<W;w++)v+=Math.max(0,commit.load[w][c][r]-commit.capa[w][c][r]);if(v>bn.v)bn={c,r,v}}));
+  const ratio=commit.load.map((L,w)=>L[bn.c][bn.r]/(commit.capa[w][bn.c][bn.r]||1));
+  const over=ratio.map((x,w)=>x>1?w:-1).filter(w=>w>=0);
+  const peak=Math.max(...ratio);
+  // volume move
+  let mv=null;
+  P.forEach((p,i)=>{const d=CM.map((_,c)=>{let a=0,b=0;for(let w=0;w<W;w++){a+=commit.alloc[w][i][c];b+=final.alloc[w][i][c]}return (b-a)/W});
+    const f=d.indexOf(Math.min(...d)),t=d.indexOf(Math.max(...d)),val=-d[f]*p.price;if(!mv||val>mv.val)mv={i,f,t,u:-d[f],val}});
+  const p=P[mv.i];
+  const nb=pl.bought.length;
+  const grp={};pl.bought.forEach(b=>{const k=b.c+'-'+b.r;grp[k]=(grp[k]||0)+1});
+  const byR={};pl.bought.forEach(x=>byR[x.r]=(byR[x.r]||0)+1);
+  const buyTxt=Object.keys(grp).length>2?Object.entries(byR).map(([r,n])=>n+' '+rl(r)+' cells').join(' + '):Object.entries(grp).map(([k,n])=>{const[c,r]=k.split('-').map(Number);return n+' '+rl(r)+' cell'+(n>1?'s':'')+' at '+CM[c]}).join(', ');
+  const demRev=(()=>{let t=0;for(let w=0;w<W;w++)P.forEach((q,i)=>t+=demand(i,w,o)*q.price);return t})();
+  const cover=1-final.tot/demRev;
+  const resW=final.lost.map((x,w)=>x>1e5?w:-1).filter(w=>w>=0);
+
+  $('dec').innerHTML=
+   `<div class="card red"><div class="k">1 · The wall</div><div class="v">${R[bn.r]} at ${CM[bn.c]}</div><div class="d">Over capacity in ${over.length} of ${W} weeks${over.length?' ('+wk(over[0])+' to '+wk(over[over.length-1])+')':''}, peak ${Math.round(peak*100)}% on today's CM commits.</div></div>`+
+   `<div class="card"><div class="k">2 · Move volume</div><div class="v">${Math.round(mv.u).toLocaleString()} ${p.u}/wk from ${CM[mv.f]} to ${CM[mv.t]}</div><div class="d">Average over 18 months. Uses spare capacity already paid for. Cuts revenue at risk from ${m$(commit.tot)} to ${m$(moved.tot)}.</div></div>`+
+   `<div class="card"><div class="k">3 · Buy capacity</div><div class="v">${nb?buyTxt:'Buy nothing'}</div><div class="d">${nb?m$(pl.spend)+' capex. Protects '+m$((moved.tot-final.tot)*MARGIN*KEEP)+' margin; slowest cell pays back in '+(()=>{const x=Math.max(...pl.bought.map(b=>b.pay));return x<1?'under a week':Math.ceil(x)+' weeks'})()+'.':'No extra cell pays back within '+PAYBACK+' weeks. Rebalancing is enough.'}</div></div>`+
+   `<div class="card ${final.tot>2e7?'red':'ok'}"><div class="k">4 · Tell the business</div><div class="v">${final.tot>2e7?m$(final.tot)+' still short':'Covered: '+(cover*100).toFixed(1)+'%'}</div><div class="d">${final.tot>2e7?'Shortfall sits in '+wk(resW[0])+' to '+wk(resW[resW.length-1])+', '+(resW[0]<LEAD?'inside capex lead time':'past what floor space allows')+'. Ask the BU to re-phase or set priority now.':'Plan ships '+(cover*100).toFixed(1)+'% of demand revenue. Commit the plan, review again next week.'}</div></div>`;
+
+  // revenue at risk bars
+  const rv=[['On current CM commits',commit.tot,'var(--late)'],['After volume moves',moved.tot,'var(--warn)'],['After moves and capex',final.tot,'var(--accent)']];
+  const mx=Math.max(commit.tot,1);
+  $('risk').innerHTML=svg(420,190,rv.map((x,i)=>{const y=i*62+8,w=Math.max(2,x[1]/mx*300);return `<text class="lbl" x="0" y="${y+12}">${x[0]}</text><rect x="0" y="${y+20}" width="${w}" height="26" rx="3" fill="${x[2]}"/><text class="big" x="${w+8}" y="${y+40}">${m$(x[1])}</text>`}).join(''));
+
+  // hero line chart for bottleneck
+  $('heroT').textContent=R[bn.r]+' at '+CM[bn.c];
+  $('heroS').textContent='Weekly hours needed vs. available. Red is demand that cannot be built or tested.';
+  const fl=final.load.map(L=>L[bn.c][bn.r]),fc=final.capa.map(C=>C[bn.c][bn.r]),cl=commit.load.map(L=>L[bn.c][bn.r]),cc=commit.capa.map(C=>C[bn.c][bn.r]);
+  const HW=640,HH=230,pl0=46,pt=10,pb=24,ym=Math.max(...cl,...fc)*1.08,xs=w=>pl0+w/(W-1)*(HW-pl0-8),ys=v=>pt+(1-v/ym)*(HH-pt-pb);
+  const path=a=>a.map((v,w)=>(w?'L':'M')+xs(w).toFixed(1)+' '+ys(v).toFixed(1)).join('');
+  const step=a=>a.map((v,w)=>(w?'L'+xs(w).toFixed(1)+' '+ys(a[w-1]).toFixed(1)+'L':'M')+xs(w).toFixed(1)+' '+ys(v).toFixed(1)).join('');
+  let area='M'+xs(0)+' '+ys(0)+cl.map((v,w)=>'L'+xs(w).toFixed(1)+' '+ys(v).toFixed(1)).join('')+'L'+xs(W-1)+' '+ys(0)+'Z';
+  let red='';cl.forEach((v,w)=>{if(v>cc[w]&&w<W-1){red+=`<path d="M${xs(w)} ${ys(cc[w])}L${xs(w)} ${ys(v)}L${xs(w+1)} ${ys(cl[w+1])}L${xs(w+1)} ${ys(Math.min(cc[w+1],cl[w+1]))}Z" fill="var(--late)" opacity=".85"/>`}});
+  let ax='';for(let g=0;g<=4;g++){const v=ym*g/4;ax+=`<line x1="${pl0}" x2="${HW-8}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" stroke-width=".6"/><text x="${pl0-6}" y="${ys(v)+4}" text-anchor="end">${Math.round(v/100)/10}k</text>`}
+  for(let m=0;m<18;m+=3)ax+=`<text x="${xs(m*4.33)}" y="${HH-6}">M${m+1}</text>`;
+  $('hero').innerHTML=svg(HW,HH,ax+`<path d="${area}" fill="var(--line)" opacity=".7"/>`+red+`<path d="${step(cc)}" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="${step(fc)}" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 3"/><path d="${path(fl)}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`);
+
+  // heatmaps
+  const col=x=>x>1.0005?'var(--h4)':x>.85?'var(--h3)':x>.7?'var(--h2)':'var(--h1)';
+  const hm=(res,y0,title)=>{let g=`<text class="lbl" x="0" y="${y0-6}" style="font-weight:600">${title}</text>`;const cw=(1000-130)/W;
+    CM.forEach((c,ci)=>R.forEach((r,ri)=>{const row=ci*4+ri,y=y0+row*13+ci*5;if(ri===0)g+=`<text x="0" y="${y+10}" style="fill:var(--ink)">${c}</text>`;g+=`<text x="${46}" y="${y+10}">${r}</text>`;
+      for(let w=0;w<W;w++){const x=res.load[w][ci][ri]/(res.capa[w][ci][ri]||1e-9);g+=`<rect x="${130+w*cw}" y="${y}" width="${cw-1}" height="11" fill="${col(x)}"><title>${c} ${r} ${wk(w)}: ${Math.round(x*100)}%</title></rect>`}}));return g};
+  $('heat').innerHTML=svg(1000,410,hm(commit,18,'Current CM commits')+hm(final,226,'Recommended plan'));
+
+  // volume move stacked bars
+  $('moveS').textContent=p.n+': average units per week by CM.';
+  const avg=res=>CM.map((_,c)=>{let a=0;for(let w=0;w<W;w++)a+=res.alloc[w][mv.i][c];return a/W});
+  const bars=[['Current',avg(commit)],['Plan',avg(final)]],tot=Math.max(...bars.map(b=>b[1].reduce((a,c)=>a+c,0)));
+  let mg='';bars.forEach((b,bi)=>{let x=70;const y=bi*56+16;mg+=`<text class="lbl" x="0" y="${y+20}">${b[0]}</text>`;b[1].forEach((v,c)=>{const w=v/tot*240;if(w>0){mg+=`<rect x="${x}" y="${y}" width="${w}" height="30" fill="var(--c${c})"/>`;if(w>28)mg+=`<text x="${x+w/2}" y="${y+19}" text-anchor="middle" style="fill:#fff;font-weight:500">${Math.round(v)}</text>`}x+=w})});
+  mg+=CM.map((c,i)=>`<rect x="${70+i*80}" y="134" width="10" height="10" fill="var(--c${i})"/><text x="${84+i*80}" y="143">${c}</text>`).join('');
+  $('move').innerHTML=svg(320,150,mg);
+
+  // capex ranking
+  const rk=pl.rank.filter(x=>x.roi>0).sort((a,b)=>b.roi-a.roi).slice(0,6),rm=Math.max(...rk.map(x=>x.roi),.01);
+  $('capex').innerHTML=rk.length?'':'<p class="note">No cell adds margin this week.</p>';if(rk.length)$('capex').innerHTML=svg(320,rk.length*26+6,rk.map((x,i)=>{const y=i*26+4,b=extra[x.c][x.r]>0,w=Math.max(1,x.roi/rm*112);return `<text x="0" y="${y+14}" style="fill:var(--ink)">${CM[x.c]} ${rl(x.r)}</text><rect x="150" y="${y+3}" width="${w}" height="15" rx="2" fill="${b?'var(--accent)':'var(--line)'}"/><text x="${154+w}" y="${y+15}">${x.roi.toFixed(1)}x</text>`}).join(''));
+
+  // bridge on bottleneck resource type, next 13 weeks
+  const rq=(oo)=>{let t=0;for(let w=0;w<13;w++){P.forEach((q,i)=>t+=demand(i,w,oo)/yld(i,oo)*q.h[bn.r]);if(bn.r===3&&oo.npi!==false&&w>=9)t+=300}return t};
+  const L0={rackMul:.94,rackY:.94,npi:false},L1={rackY:.94,npi:false},L2={npi:false},L3={},L4=Object.assign({},o);
+  if(bn.r!==3){L0.npi=L1.npi=L2.npi=false}
+  const v=[rq(L0),rq(L1),rq(L2),rq(L3),rq(L4)];
+  const steps=[['Last week',v[0],1],['Forecast',v[1]-v[0]],['Yield',v[2]-v[1]],['NPI builds',v[3]-v[2]],['Scenario',v[4]-v[3]],['This week',v[4],1]];
+  $('bridgeS').textContent=R[bn.r]+' hours needed, next 13 weeks.';
+  const bmx=Math.max(v[0],v[4])*1.05,bmn=Math.min(v[0],v[4])*.8,by=x=>150-(x-bmn)/(bmx-bmn)*130;
+  let run_=0,bg='';steps.forEach((st,i)=>{const x=6+i*52;let y1,y2,fill;
+    if(st[2]){y1=by(st[1]);y2=150;fill='var(--ink)';run_=st[1]}else{y1=by(Math.max(run_,run_+st[1]));y2=by(Math.min(run_,run_+st[1]));fill=st[1]>=0?'var(--late)':'var(--ok)';run_+=st[1]}
+    bg+=`<rect x="${x}" y="${y1}" width="36" height="${Math.max(1.5,y2-y1)}" fill="${fill}"/><text x="${x+18}" y="${y1-4}" text-anchor="middle">${st[2]?Math.round(st[1]/1000)+'k':(st[1]>=0?'+':'')+Math.round(st[1]).toLocaleString()}</text><text x="${x+18}" y="166" text-anchor="middle">${st[0].split(' ')[0]}</text>`});
+  $('bridge').innerHTML=svg(320,172,bg);
+
+  // input gate
+  const g=[['ok','412 of 415 SKUs mapped','3 new SKUs held out until routes load'],
+    ['w','CM-B commit 6% under plan','W8 to W12: plan uses the commit, not the hope'],
+    [key==='yld'?'w':'ok',key==='yld'?'Rack yield 85% this week':'Yields refreshed','Network switch yield is 5 weeks old, flagged'],
+    ['ok','NPI capacity reserved','300 rack test hours a week at CM-B, W10 to W24']];
+  $('gate').innerHTML=g.map(x=>`<div class="${x[0]==='w'?'w':''}"><b>${x[1]}</b>${x[2]}</div>`).join('');
+}
+const sc=$('scen');
+Object.entries(SC).forEach(([k,v],i)=>{const b=document.createElement('button');b.textContent=v.t;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{sc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(k)};sc.appendChild(b)});
+render('base');
+</script>
+</body>
+</html>
