@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tool: Weekly capacity review</title>
-<meta name="description" content="18 months of board and system demand against what three contract manufacturers can build and test. Find the bottleneck, move volume, buy only the capacity that pays.">
+<meta name="description" content="18 months of board and system demand against what three contract manufacturers can build and test. Find the bottleneck, rebalance volume, buy only the capacity that pays.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -52,13 +52,6 @@ svg .lbl{font-family:var(--f-body);font-size:13px;fill:var(--ink)}
 svg .big{font-family:var(--f-display);font-weight:700;font-size:20px;fill:var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.gate{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13.5px}
-@media (max-width:860px){.gate{grid-template-columns:1fr 1fr}}
-.gate div{border-left:3px solid var(--ok);padding:2px 0 2px 10px}
-.gate div.w{border-left-color:var(--warn)}
-.gate b{display:block;font-weight:600}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 12px var(--f-mono);color:var(--muted)}
-.flow b{background:var(--track);color:var(--ink);font-weight:500;padding:5px 10px;border-radius:5px}
 .note{font-size:12.5px;color:var(--muted)}
 </style>
 </head>
@@ -67,7 +60,7 @@ svg .big{font-family:var(--f-display);font-weight:700;font-size:20px;fill:var(--
   <div class="top"><span>Tool · Capacity planning · Synthetic data</span><a href="../index.html">Supply chain library</a></div>
   <div>
     <h1>Weekly capacity review</h1>
-    <p class="lede">18 months of board and system demand against what three contract manufacturers can build and test. Every week the same three calls: where is the wall, what volume moves, what capacity is worth buying.</p>
+    <p class="lede">18 months of board and system demand against what three contract manufacturers can build and test. Every week the same three calls: where is the wall, which CM takes which volume, what capacity is worth buying.</p>
   </div>
 
   <div class="scen" id="scen"><span>This week's scenario</span></div>
@@ -96,20 +89,11 @@ svg .big{font-family:var(--f-display);font-weight:700;font-size:20px;fill:var(--
   </div>
 
   <div class="row r3">
-    <div class="panel"><h2>Volume move</h2><p class="sub" id="moveS"></p><div id="move"></div></div>
+    <div class="panel"><h2>Volume shift</h2><p class="sub" id="moveS"></p><div id="move"></div></div>
     <div class="panel"><h2>Where capex pays</h2><p class="sub">Margin unlocked per $1 spent, one extra cell each. Bought cells in blue.</p><div id="capex"></div></div>
     <div class="panel"><h2>What changed since last week</h2><p class="sub" id="bridgeS"></p><div id="bridge"></div></div>
   </div>
 
-  <div class="panel">
-    <h2>Input checks before the plan runs</h2>
-    <div class="gate" id="gate"></div>
-  </div>
-
-  <div class="panel">
-    <div class="flow"><b>18-month forecast</b>+<b>SKU to route map</b>+<b>CM commits</b>+<b>Yields</b>+<b>NPI builds</b>→<b>Check</b>→<b>Load</b>→<b>Rebalance</b>→<b>Capex test</b>→<b>Decisions</b></div>
-    <p class="note" style="margin:10px 0 0">How it works: demand is divided by yield, mapped to hours on four resources (SMT, board test, system build, rack test) and loaded on each CM. Rebalancing moves volume only between CMs qualified for that product (CM-C qualifies for racks in week 30). Capex adds one cell (120 hours a week, online 10 weeks after order) at a time and keeps it only if it pays back within 26 weeks, with at most 3 new cells per resource at each site (floor space). A recovered unit is worth 25% of its 70% margin, because most short revenue slips a quarter rather than disappearing. NPI builds hold 300 rack test hours a week at CM-B in weeks 10 to 24. All numbers are synthetic.</p>
-  </div>
 </div>
 
 <script>
@@ -208,12 +192,12 @@ function render(key){
 
   $('dec').innerHTML=
    `<div class="card red"><div class="k">1 · The wall</div><div class="v">${R[bn.r]} at ${CM[bn.c]}</div><div class="d">Over capacity in ${over.length} of ${W} weeks${over.length?' ('+wk(over[0])+' to '+wk(over[over.length-1])+')':''}, peak ${Math.round(peak*100)}% on today's CM commits.</div></div>`+
-   `<div class="card"><div class="k">2 · Move volume</div><div class="v">${Math.round(mv.u).toLocaleString()} ${p.u}/wk from ${CM[mv.f]} to ${CM[mv.t]}</div><div class="d">Average over 18 months. Uses spare capacity already paid for. Cuts revenue at risk from ${m$(commit.tot)} to ${m$(moved.tot)}.</div></div>`+
+   `<div class="card"><div class="k">2 · Shift volume</div><div class="v">${Math.round(mv.u).toLocaleString()} ${p.u}/wk from ${CM[mv.f]} to ${CM[mv.t]}</div><div class="d">Average over 18 months. Uses spare capacity already paid for. Cuts revenue at risk from ${m$(commit.tot)} to ${m$(moved.tot)}.</div></div>`+
    `<div class="card"><div class="k">3 · Buy capacity</div><div class="v">${nb?buyTxt:'Buy nothing'}</div><div class="d">${nb?m$(pl.spend)+' capex. Protects '+m$((moved.tot-final.tot)*MARGIN*KEEP)+' margin; slowest cell pays back in '+(()=>{const x=Math.max(...pl.bought.map(b=>b.pay));return x<1?'under a week':Math.ceil(x)+' weeks'})()+'.':'No extra cell pays back within '+PAYBACK+' weeks. Rebalancing is enough.'}</div></div>`+
    `<div class="card ${final.tot>2e7?'red':'ok'}"><div class="k">4 · Tell the business</div><div class="v">${final.tot>2e7?m$(final.tot)+' still short':'Covered: '+(cover*100).toFixed(1)+'%'}</div><div class="d">${final.tot>2e7?'Shortfall sits in '+wk(resW[0])+' to '+wk(resW[resW.length-1])+', '+(resW[0]<LEAD?'inside capex lead time':'past what floor space allows')+'. Ask the BU to re-phase or set priority now.':'Plan ships '+(cover*100).toFixed(1)+'% of demand revenue. Commit the plan, review again next week.'}</div></div>`;
 
   // revenue at risk bars
-  const rv=[['On current CM commits',commit.tot,'var(--late)'],['After volume moves',moved.tot,'var(--warn)'],['After moves and capex',final.tot,'var(--accent)']];
+  const rv=[['On current CM commits',commit.tot,'var(--late)'],['After volume shift',moved.tot,'var(--warn)'],['After shift and capex',final.tot,'var(--accent)']];
   const mx=Math.max(commit.tot,1);
   $('risk').innerHTML=svg(420,190,rv.map((x,i)=>{const y=i*62+8,w=Math.max(2,x[1]/mx*300);return `<text class="lbl" x="0" y="${y+12}">${x[0]}</text><rect x="0" y="${y+20}" width="${w}" height="26" rx="3" fill="${x[2]}"/><text class="big" x="${w+8}" y="${y+40}">${m$(x[1])}</text>`}).join(''));
 
@@ -262,12 +246,6 @@ function render(key){
     bg+=`<rect x="${x}" y="${y1}" width="36" height="${Math.max(1.5,y2-y1)}" fill="${fill}"/><text x="${x+18}" y="${y1-4}" text-anchor="middle">${st[2]?Math.round(st[1]/1000)+'k':(st[1]>=0?'+':'')+Math.round(st[1]).toLocaleString()}</text><text x="${x+18}" y="166" text-anchor="middle">${st[0].split(' ')[0]}</text>`});
   $('bridge').innerHTML=svg(320,172,bg);
 
-  // input gate
-  const g=[['ok','412 of 415 SKUs mapped','3 new SKUs held out until routes load'],
-    ['w','CM-B commit 6% under plan','W8 to W12: plan uses the commit, not the hope'],
-    [key==='yld'?'w':'ok',key==='yld'?'Rack yield 85% this week':'Yields refreshed','Network switch yield is 5 weeks old, flagged'],
-    ['ok','NPI capacity reserved','300 rack test hours a week at CM-B, W10 to W24']];
-  $('gate').innerHTML=g.map(x=>`<div class="${x[0]==='w'?'w':''}"><b>${x[1]}</b>${x[2]}</div>`).join('');
 }
 const sc=$('scen');
 Object.entries(SC).forEach(([k,v],i)=>{const b=document.createElement('button');b.textContent=v.t;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{sc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(k)};sc.appendChild(b)});
