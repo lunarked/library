@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jevgeni Reusenmann, my story</title>
+<meta name="claude:search" content="A personal career story told as a vertical timeline that starts at the bottom and climbs to the present. Each station sits left or right of a central line and is mostly a photo, video or small drawing with one or two short sentences. Reads like a transit line map of a life, from Kyiv to Berlin.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: personal, calm, quick. Pictures first, a line or two of text.
+   IDEA: a transit line map read upward. Each job or place is a stop.
+   PICTURE: the photos, videos and small drawings at each stop.
+   COLOUR and TYPE: white ground, dark ink, one deep blue line, Archivo.
+   LAYOUT: central line, media and text swap sides at every stop. Start at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1318);--ink:light-dark(#14171c,#e9edf2);--mute:light-dark(#5d6672,#9aa5b2);--line:light-dark(#1d4ed8,#6f9bff);--soft:light-dark(#eef2f8,#1a212b);--tile:light-dark(#14171c,#06080b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--line)}
+img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;background:var(--soft)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px;position:relative}
+.rail{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line);border-radius:2px}
+
+/* top: the present */
+.now{text-align:center;padding:48px 0 36px;position:relative;z-index:1}
+.now .face{width:132px;height:132px;margin:0 auto 14px;border-radius:50%;border:4px solid var(--line);overflow:hidden;background:var(--bg)}
+.now .face img{border-radius:0}
+.now h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance;background:var(--bg);display:inline-block;padding:0 10px}
+.now p{margin:0 auto;max-width:30em;color:var(--mute);background:var(--bg);padding:2px 10px;width:fit-content}
+.now .mail{margin-top:8px;font-size:14px}
+
+/* stations */
+.st{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;padding:34px 0;position:relative}
+.st .dot{grid-column:2;grid-row:1;justify-self:center;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--line);position:relative;z-index:1}
+.st .media{grid-row:1;grid-column:1;width:100%;max-width:440px;justify-self:end}
+.st .txt{grid-row:1;grid-column:3}
+.st.flip .media{grid-column:3;justify-self:start}
+.st.flip .txt{grid-column:1;text-align:right}
+.yr{font-weight:800;color:var(--line);font-size:15px;letter-spacing:.01em}
+.txt h2{font-size:clamp(18px,2.6vw,24px);line-height:1.15;margin:2px 0 6px;text-wrap:balance}
+.txt p{margin:0 0 6px;font-size:15px}
+.txt .more{font-size:14px;margin-top:8px;display:inline-block}
+
+/* media kinds */
+.one{aspect-ratio:4/3}
+.tall{aspect-ratio:3/4;max-height:420px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid2>*{aspect-ratio:1}
+.grid2 .wide{grid-column:span 2;aspect-ratio:16/9}
+.video{display:block;position:relative;aspect-ratio:16/9;border-radius:6px;background:var(--tile);color:#fff;text-decoration:none;overflow:hidden}
+.video .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#e8e8e8;display:grid;place-items:center}
+.video .play::after{content:"";border-left:20px solid #14171c;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.video .cap{position:absolute;left:12px;right:12px;bottom:10px;font-size:14px;line-height:1.3}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.draw{background:var(--soft);border-radius:6px;min-height:170px;display:grid;place-items:center;padding:14px 10px}
+.draw svg{max-height:240px}
+.draw svg{width:100%;height:100%;overflow:visible}
+.draw text{font:600 13px Archivo,system-ui,sans-serif;fill:var(--ink)}
+.big{font-size:clamp(34px,7vw,60px);font-weight:800;line-height:1;color:var(--line)}
+.nodes{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;width:100%;max-width:300px}
+.nodes i{aspect-ratio:1;border-radius:50%;background:var(--line);opacity:.18;transition:opacity .25s}
+.nodes i.on{opacity:1}
+.stores{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%;max-width:200px}
+.stores i{aspect-ratio:1;border-radius:3px;background:var(--line);opacity:.18;transition:opacity .2s}
+.stores i.on{opacity:1}
+.stat{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;width:100%;text-align:center}
+.stat small{font-size:13px;color:var(--mute)}
+
+/* bottom: the start */
+.start{text-align:center;padding:30px 0 90px;position:relative;z-index:1}
+.start .pin{width:34px;height:34px;border-radius:50%;background:var(--line);margin:0 auto 10px;box-shadow:0 0 0 8px var(--bg)}
+.start p{margin:0;font-weight:600;background:var(--bg);display:inline-block;padding:2px 10px}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;z-index:5;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.hint.gone{opacity:0}
+
+/* reveal */
+.st .media,.st .txt{transition:opacity .5s ease,transform .5s ease}
+.js .st:not(.in) .media{opacity:0;transform:translateX(-24px)}
+.js .st:not(.in) .txt{opacity:0;transform:translateX(24px)}
+.js .st.flip:not(.in) .media{transform:translateX(24px)}
+.js .st.flip:not(.in) .txt{transform:translateX(-24px)}
+@media (prefers-reduced-motion:reduce){.st .media,.st .txt{transition:none}.js .st:not(.in) .media,.js .st:not(.in) .txt{opacity:1;transform:none}}
+
+@media (max-width:600px){
+  .wrap{padding:0 10px}
+  .st{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);padding:26px 0}
+  .st .dot{width:18px;height:18px;border-width:4px}
+  .txt p{font-size:14px;line-height:1.4}
+  .yr{font-size:14px}
+  .video .play{width:48px;height:48px;margin:-24px 0 0 -24px}
+  .video .play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px}
+  .video .cap{font-size:12px;left:8px;right:8px;bottom:6px}
+  .draw text{font-size:11px}
+  .nodes{gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="rail" aria-hidden="true"></div>
+
+  <header class="now">
+    <div class="face"><img src="img/me.webp" alt="Jevgeni Reusenmann" width="132" height="132"></div>
+    <h1>Jevgeni Reusenmann</h1>
+    <p>Supply chain and operations. This is my story so far. It starts at the bottom.</p>
+    <p class="mail">j.reusenmann@gmail.com</p>
+  </header>
+
+  <!-- newest at the top, oldest at the bottom -->
+
+  <section class="st flip">
+    <div class="media draw"><svg viewBox="0 0 240 180" role="img" aria-label="Map: Berlin and Kyiv">
+      <path d="M60 70 Q120 30 190 100" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>
+      <circle cx="60" cy="70" r="9" fill="var(--line)"/><circle cx="190" cy="100" r="9" fill="var(--line)"/>
+      <text x="60" y="98" text-anchor="middle">Berlin</text><text x="190" y="128" text-anchor="middle">Kyiv</text>
+      <text x="120" y="160" text-anchor="middle" style="fill:var(--mute);font-weight:400">back in Europe</text>
+    </svg></div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2025 to now</span>
+      <h2>Berlin</h2>
+      <p>I left Amazon in early 2025 to see my family again. I traveled into Ukraine, then moved to Berlin.</p>
+      <p>I help Ukrainian startups pitch to European investors, ran operations for the defence startup <a href="https://aegiron.eu/" target="_blank" rel="noopener">aegiron.eu</a>, and organize events at <a href="https://eurodefense.tech/" target="_blank" rel="noopener">eurodefense.tech</a>.</p>
+    </div>
+  </section>
+
+  <section class="st">
+    <div class="media draw"><div class="stat">
+      <div class="stores" data-fill="23"></div>
+      <div class="big" data-count="23">23</div>
+      <small>stores opened in 12 states</small>
+    </div></div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2022</span>
+      <h2>Amazon, store launches</h2>
+      <p>I joined a team of 40 opening grocery stores. We went from one launch every 60 days to three in one day.</p>
+      <p>I also opened 2 warehouses and ran 45 remodels in live stores.</p>
+    </div>
+  </section>
+
+  <section class="st flip">
+    <div class="media draw"><div class="stat">
+      <div class="nodes" data-fill="180"></div>
+      <div class="big" data-count="180">180</div>
+      <small>delivery nodes, up from 15</small>
+    </div></div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2021</span>
+      <h2>Amazon, same-day delivery</h2>
+      <p>The 5-hour delivery network had 15 nodes when I joined. I built the planning model for its long-haul inbound trucks.</p>
+      <p>The same model later ran 180 nodes and 1,800 trucks.</p>
+    </div>
+  </section>
+
+  <section class="st">
+    <div class="media grid2">
+      <img src="img/bose-4.webp" alt="Laptop with a heat map in a venue" loading="lazy">
+      <img src="img/bose-2.webp" alt="Stacked Bose boxes in a warehouse" loading="lazy">
+      <a class="video wide" href="https://drive.google.com/file/d/1tEGi1U03Hu4h1rPJJaCu1fV5R4Wsj3d5/view?usp=sharing" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1tEGi1U03Hu4h1rPJJaCu1fV5R4Wsj3d5/preview"><span class="play"></span><span class="cap">The most complex project I led at Bose</span></a>
+    </div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2019 to 2021</span>
+      <h2>Bose, Center of Excellence</h2>
+      <p>I was promoted to lead global planning. Then the pandemic hit, and we became the company's war room.</p>
+      <p>I briefed the VP, reset safety stock and kept new products launching.</p>
+      <a class="more" href="https://drive.google.com/file/d/1d47CNuQpu5rIZ5vvaExedxdmCNBG7Kmu/view?usp=sharing" target="_blank" rel="noopener">Recommendations from coworkers</a>
+    </div>
+  </section>
+
+  <section class="st flip">
+    <div class="media grid2">
+      <img class="wide" src="img/bose-5.webp" alt="Jazz band on stage with Bose speakers" loading="lazy">
+      <img src="img/bose-3.webp" alt="Crew installing a Bose line array" loading="lazy">
+      <img src="img/bose-1.webp" alt="Product parts laid out on a long table" loading="lazy">
+    </div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2018</span>
+      <h2>Bose Professional</h2>
+      <p>I planned supply for pro audio systems where one unit costs thousands.</p>
+      <p>World Cup stadiums in Qatar, artist studios in LA and flagship launches.</p>
+    </div>
+  </section>
+
+  <section class="st">
+    <div class="media grid2">
+      <img class="wide" src="img/arburg-5.webp" alt="Arburg injection molding machine" loading="lazy">
+      <img src="img/arburg-3.webp" alt="Machines wrapped for shipping" loading="lazy">
+      <img src="img/arburg-4.webp" alt="Machine screw and cables" loading="lazy">
+    </div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2016</span>
+      <h2>Arburg, US site</h2>
+      <p>My first job after school. Arburg had just opened in the US, and I ran the new supply chain.</p>
+      <p>I learned ocean, road and air freight, and cut lead times.</p>
+    </div>
+  </section>
+
+  <section class="st flip">
+    <div class="media grid2">
+      <img class="wide" src="img/iam-crowd.webp" alt="will.i.am speaking to the team" loading="lazy">
+      <img src="img/iam-buds.webp" alt="Earbuds" loading="lazy" style="object-fit:contain;background:#fff">
+      <img src="img/iam-watch.webp" alt="Smart watch" loading="lazy">
+    </div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2015</span>
+      <h2>Machine learning in LA</h2>
+      <p>A recruiter found me through my Reddit comments. I joined will.i.am's machine learning team. We launched two products, and the company was sold to Salesforce.</p>
+      <p>Then Apple Music for Beats 1, and Google.</p>
+    </div>
+  </section>
+
+  <section class="st">
+    <div class="media one"><img src="img/rocket.webp" alt="Rocket launch at night" loading="lazy"></div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2014</span>
+      <h2>Long Beach, California</h2>
+      <p>I came for the aerospace and rocket industry. At Cal State Long Beach I built Alexa apps for the smart home.</p>
+    </div>
+  </section>
+
+  <section class="st flip">
+    <div class="media">
+      <a class="video" href="https://www.youtube.com/watch?v=uSHyiZ05kZM&amp;t=30s" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/uSHyiZ05kZM?start=30&amp;autoplay=1"><span class="play"></span><span class="cap">At the factory, talking about the sensor</span></a>
+    </div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2013</span>
+      <h2>A sensor for aerospace parts</h2>
+      <p>With MT Aerospace and Fraunhofer, I built a silicon sensor that tracks liquid flow inside a sealed mold, without X-rays.</p>
+    </div>
+  </section>
+
+  <section class="st">
+    <div class="media draw"><svg viewBox="0 0 240 180" role="img" aria-label="Four cars at a four-way stop">
+      <rect x="95" y="0" width="50" height="180" fill="var(--bg)"/><rect x="0" y="65" width="240" height="50" fill="var(--bg)"/>
+      <g fill="var(--line)"><rect x="104" y="14" width="18" height="30" rx="4"/><rect x="118" y="136" width="18" height="30" rx="4"/><rect x="14" y="92" width="30" height="18" rx="4"/><rect x="196" y="70" width="30" height="18" rx="4"/></g>
+      <g fill="#d62828"><rect x="97" y="47" width="22" height="5"/><rect x="121" y="128" width="22" height="5"/><rect x="47" y="90" width="5" height="22"/><rect x="188" y="68" width="5" height="22"/></g>
+      <text x="200" y="160" text-anchor="middle">Who goes first?</text>
+    </svg></div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">2009</span>
+      <h2>University in Germany</h2>
+      <p>I liked logic problems, like four cars at a four-way stop. I studied at the birthplace of Industry 4.0 and wrote the logic for the SmartFactory research line.</p>
+      <a class="more" href="https://drive.google.com/file/d/1fOvVd4M4JEuqlHjQWS0UvTYGGnuwM9F4/view?usp=sharing" target="_blank" rel="noopener">My paper on historic supply chains</a>
+    </div>
+  </section>
+
+  <section class="st flip">
+    <div class="media draw"><svg viewBox="0 0 240 180" role="img" aria-label="Map: Kyiv to Germany">
+      <path d="M195 95 Q130 40 55 80" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>
+      <path d="M55 80 l12 -9 l-1 13 z" fill="var(--line)"/>
+      <circle cx="195" cy="95" r="9" fill="var(--line)"/><circle cx="55" cy="80" r="9" fill="var(--line)"/>
+      <text x="195" y="123" text-anchor="middle">Kyiv</text><text x="55" y="108" text-anchor="middle">Germany</text>
+    </svg></div>
+    <span class="dot"></span>
+    <div class="txt">
+      <span class="yr">The start</span>
+      <h2>Kyiv to Germany</h2>
+      <p>I was born in Kyiv and grew up in Germany, a grandchild of Holocaust survivors. Today I am a U.S. citizen.</p>
+    </div>
+  </section>
+
+  <footer class="start">
+    <div class="pin"></div>
+    <p>Start here and scroll up</p>
+  </footer>
+</div>
+<div class="hint" id="hint">Scroll up to move through time ↑</div>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  // fill dot grids
+  for (const g of document.querySelectorAll('[data-fill]')) {
+    const n = +g.dataset.fill;
+    g.innerHTML = '<i></i>'.repeat(n);
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(st) {
+    const g = st.querySelector('[data-fill]');
+    const b = st.querySelector('[data-count]');
+    if (!g) return;
+    const dots = [...g.children], n = dots.length;
+    const from = g.classList.contains('nodes') ? 15 : 0;
+    if (reduce) { dots.forEach(d => d.classList.add('on')); return; }
+    dots.slice(0, from).forEach(d => d.classList.add('on'));
+    let i = from;
+    const step = Math.max(1, Math.round((n - from) / 40));
+    const t = setInterval(() => {
+      for (let k = 0; k < step && i < n; k++, i++) dots[i].classList.add('on');
+      if (b) b.textContent = i;
+      if (i >= n) clearInterval(t);
+    }, 35);
+  }
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      e.target.classList.add('in');
+      play(e.target);
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.st').forEach(s => io.observe(s));
+
+  // start at the bottom
+  let userMoved = false;
+  const toBottom = () => { if (!userMoved) window.scrollTo(0, document.documentElement.scrollHeight); };
+  if (!location.hash) {
+    toBottom();
+    addEventListener('load', toBottom);
+    document.querySelectorAll('img').forEach(im => im.addEventListener('load', toBottom));
+    setTimeout(() => { userMoved = true; }, 1500);
+  }
+  const hint = document.getElementById('hint');
+  let startY = null;
+  addEventListener('scroll', () => {
+    if (startY === null) { startY = scrollY; return; }
+    if (Math.abs(scrollY - startY) > 120) { hint.classList.add('gone'); userMoved = true; }
+  }, { passive: true });
+  addEventListener('wheel', () => { userMoved = true; }, { passive: true });
+  addEventListener('touchstart', () => { userMoved = true; }, { passive: true });
+
+  // play videos inline on the live site; elsewhere the link opens
+  const canEmbed = /github\.io$/.test(location.hostname);
+  document.querySelectorAll('.video[data-embed]').forEach(a => a.addEventListener('click', e => {
+    if (!canEmbed) return;
+    e.preventDefault();
+    a.innerHTML = '<iframe src="' + a.dataset.embed + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>';
+  }));
+}
+</script>
+</body>
+</html>
