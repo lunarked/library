@@ -25,9 +25,7 @@ a{color:var(--accent)}
 .top{display:flex;justify-content:space-between;gap:12px;font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .top a{text-decoration:none}
 h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5.6vw,54px);line-height:.98;margin:2px 0 0;text-transform:uppercase}
-.lede{margin:6px 0 0;color:var(--muted);max-width:72ch}
 h2{font-family:var(--f-display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 2px;line-height:1.1}
-.sub{color:var(--muted);font-size:13.5px;margin:0 0 10px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
 .row{display:grid;gap:16px}
 .r3{grid-template-columns:1fr 1.25fr 1fr}
@@ -44,8 +42,9 @@ h2{font-family:var(--f-display);font-weight:700;font-size:20px;text-transform:up
 .card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:14px}
 .card.red{border-top-color:var(--late)}.card.amb{border-top-color:var(--warn)}
 .card .k{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lt{display:flex;flex-direction:column;gap:2px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .card .v{font-family:var(--f-display);font-weight:700;font-size:25px;line-height:1.05;margin:6px 0}
-.card .d{font-size:13.5px;color:var(--muted)}
 .ladder{display:flex;height:12px;border-radius:3px;overflow:hidden;margin:6px 0 8px;background:var(--track)}
 .ladder i{display:block;height:100%}
 .what{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:10px;padding:10px 14px;font-size:14.5px}
@@ -58,21 +57,17 @@ svg .big{font-family:var(--f-display);font-weight:700;font-size:22px;fill:var(--
 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .rep{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pol h3{font-family:var(--f-display);font-weight:700;font-size:19px;text-transform:uppercase;margin:0}
-.pol p{margin:0 0 6px;color:var(--muted);font-size:13px}
-.pol .st{font-size:13px;color:var(--muted);margin-top:6px}
 .pol .tot{font-family:var(--f-display);font-weight:700;font-size:26px}
 .pol.best .tot{color:var(--accent)}
-.foot{font-size:12.5px;color:var(--muted);margin:0}
 .scroll{overflow-x:auto}
 @media (max-width:700px){.scroll svg{min-width:720px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span>Tool · Supply planning · Chip shortage 2020 to 2022</span><a href="../index.html">Supply chain library</a></div>
+  <div class="top"><span>Tool · Supply planning · Chip shortage 2020 to 2022 · Illustrative figures</span><a href="../index.html">Supply chain library</a></div>
   <div>
     <h1>How much to commit</h1>
-    <p class="lede">A consumer audio maker through the chip shortage. One Bluetooth chip goes into every headphone and speaker. Suppliers quote up to a year and want orders that cannot be cancelled. Sales asks for more than it will sell, until it asks for less. Pick a moment: what was known then, and the call made with it.</p>
   </div>
 
   <div class="moments" id="moments"><button class="hind" id="hind" aria-pressed="false">Show what happened</button></div>
@@ -81,29 +76,28 @@ svg .big{font-family:var(--f-display);font-weight:700;font-size:22px;fill:var(--
   <div class="what" id="what" hidden></div>
 
   <div class="row r3">
-    <div class="panel"><h2>Sales, plan, commitment</h2><p class="sub" id="aS"></p><div id="a"></div>
+    <div class="panel"><h2>Sales, plan, commitment</h2><div id="a"></div>
       <div class="legend"><span><i style="background:var(--late)"></i>Sales forecast</span><span><i style="background:var(--line)"></i>Planner's view</span><span><i style="background:var(--accent)"></i>Locked</span><span><i style="background:var(--accent-soft);outline:1px solid var(--accent)"></i>Cancellable</span><span id="aL" hidden><i style="background:var(--ink)"></i>What sold</span></div></div>
-    <div class="panel"><h2>Cost of being wrong</h2><p class="sub" id="bS"></p><div id="b"></div>
+    <div class="panel"><h2>Cost of being wrong</h2><div id="b"></div>
       <div class="legend"><span><i style="background:var(--late)"></i>Cost of short</span><span><i style="background:var(--warn)"></i>Cost of long</span><span><i style="background:var(--ink)"></i>Total, expected</span></div></div>
-    <div class="panel"><h2>Sales forecast vs what sold</h2><p class="sub">Quarters already closed at this moment. Above the line: sales asked for too much.</p><div id="c"></div></div>
+    <div class="panel"><h2>Sales forecast vs what sold</h2><div id="c"></div>
+      <div class="legend"><span><i style="background:var(--late)"></i>Sales too high</span><span><i style="background:var(--accent)"></i>Sales too low</span></div></div>
   </div>
 
   <div class="panel">
     <h2>Lead times</h2>
-    <p class="sub" id="dS"></p>
     <div id="d" class="scroll"></div>
-    <div class="legend"><span><i style="background:var(--muted)"></i>Market average, all chips</span><span><i style="background:var(--late)"></i>Quoted for our Bluetooth chip</span><span><i style="background:var(--accent)"></i>This moment</span></div>
+    <div class="legend"><span><i style="background:var(--muted)"></i>Market average, all chips (Susquehanna)</span><span><i style="background:var(--late)"></i>Quoted for our Bluetooth chip</span><span><i style="background:var(--accent)"></i>This moment</span></div>
   </div>
 
   <div class="panel">
     <h2>Replay: one cycle, three ways to plan it</h2>
-    <p class="sub">Each bar is a quarter, Q3 2020 to Q2 2023. Above the line: chips in stock. Below: demand that could not be served.</p>
     <div class="rep" id="rep"></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Chips in stock</span><span><i style="background:var(--late)"></i>Demand not served</span></div>
     <div id="cost" class="scroll" style="margin-top:14px"></div>
     <div class="legend"><span><i style="background:var(--late)"></i>Lost sales and broker premiums</span><span><i style="background:var(--warn)"></i>Carrying stock</span><span><i style="background:var(--accent-soft);outline:1px solid var(--accent)"></i>Cancel window premiums</span><span><i style="background:var(--ink)"></i>Written off</span></div>
   </div>
 
-  <p class="foot">Company figures are illustrative, built from the 2020 to 2022 shortage as seen from a consumer audio planning desk. Market lead times: Susquehanna Financial Group as reported by Bloomberg, approximate; the series was revised in late 2021. Short costs a lost sale or a broker premium; long costs carrying and, past six months of demand in mid 2023, a write-off.</p>
 </div>
 
 <script>
@@ -130,23 +124,23 @@ const MOM=[
  {t:4,qs:[5],tag:'Sales cut too deep',
   why:'Sales cut hard after missing high through the lockdown. Online sell-through since June points the other way.',
   bet:'No brokers needed yet. A short chip is a lost holiday sale.',
-  trip:'Lead time past 16 weeks',tripD:'Then order two quarters at a time and ask for a cancel window on the second.'},
+  trip:'Lead time past 16 weeks',act:'Then order two quarters at a time'},
  {t:6,qs:[7,8],tag:'Lead time doubles',
   why:'Sales\' number is a fair commitment, not a fair forecast. Growth is real, and slowing.',
   bet:'Brokers ask 10 to 20 times list. Lean long.',
-  trip:'Growth under 20%',tripD:'Take the Q3 slice only as far as June sell-through supports it. Under 20% growth on last year, cancel it.'},
+  trip:'Growth under 20%',act:'Then cancel the Q3 slice'},
  {t:8,qs:[10,11],tag:'Everyone pads',
   why:'Sales went from 18% low to 17% high in three quarters. They pad to win allocation; padding is not demand.',
   bet:'Lead time is 39 weeks. A long chip sits longer.',
-  trip:'Two misses over 15%',tripD:'Then cut the sales number by its miss before it reaches a supplier.'},
+  trip:'Two misses over 15%',act:'Then cut sales\' number by the miss'},
  {t:9,qs:[12,13],tag:'The year-out ask',
   why:'Suppliers want non-cancellable orders through 2022. Sales asks for 11% growth; sell-through growth is in single digits.',
   bet:'Locking a year out. Long now costs half of short.',
-  trip:'Lead times flatten',tripD:'If lead times stop rising for a quarter, or sell-through drops under last year, cancel every open slice.'},
+  trip:'Lead times flatten',act:'Then cancel every open slice'},
  {t:11,qs:[15],cancel:[12,13],tag:'The turn',
   why:'Lead times flattened near 27 weeks, sell-through is 11% under last year, and sales is 38% high.',
   bet:'Short is cheap again. Stock is not.',
-  trip:'Fired',tripD:'Cancel the open 2022 slices, commit only the floor for 2023, and tell finance stock peaks in Q1 2023.'}
+  trip:'Fired',act:'Cancel 2022 slices, buy only the floor'}
 ];
 
 // ---------- math ----------
@@ -202,16 +196,16 @@ function render(){
   const canQ=m.cancel,canAmt=canQ?canQ.reduce((a,q)=>a+me.log[q].o,0):0;
 
   // cards
-  const plan=`<div class="card"><div class="k">1 · Plan to</div><div class="v">${f1(view)}M, not sales' ${f1(sf)}M</div><div class="d">${m.why}</div></div>`;
+  const plan=`<div class="card"><div class="k">1 · Plan to</div><div class="v">${f1(view)}M, not sales' ${f1(sf)}M</div></div>`;
   const tot=lock+op,w=x=>(x/Math.max(tot+canAmt,1e-9)*100).toFixed(1)+'%';
   const lad=`<div class="ladder"><i style="width:${w(lock)};background:var(--accent)"></i><i style="width:${w(op)};background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)"></i>${canQ?`<i style="width:${w(canAmt)};background:var(--late-soft);box-shadow:inset 0 0 0 1px var(--late)"></i>`:''}</div>`;
-  let cd;
-  if(canQ)cd=`Need ${f1(need)}M; ${ohT}. Cancel the ${f1(canAmt)}M still open for ${LIST(canQ.map(QL))}.`;
-  else if(op>.01){const qo=qs.filter(q=>me.log[q].o>.01);cd=`Need ${f1(need)}M; ${ohT}. Lock ${f1(lock)}M now; ${f1(op)}M stays cancellable until ${qo.map(q=>monthEnd(q-1)).join(' and ')}, at about 5% extra.`}
-  else cd=`Need ${f1(need)}M; ${ohT}. One quarter of lead time leaves no cancel window: all locked.`;
-  const commit=`<div class="card"><div class="k">2 · Commit</div><div class="v">${f1(tot)}M${canQ?' and cancel '+f1(canAmt)+'M':''}</div>${lad}<div class="d">${cd}</div></div>`;
-  const bet=`<div class="card amb"><div class="k">3 · The bet</div><div class="v">Short $${cu} · Long $${co}</div><div class="d">Per chip. ${m.bet} Commit at the ${ord(Math.round(cr*100))} percentile of demand.</div></div>`;
-  const trip=`<div class="card ${m.cancel?'red':''}"><div class="k">4 · Tripwire</div><div class="v">${m.trip}</div><div class="d">${m.tripD}</div></div>`;
+  let right;
+  if(canQ)right=`<span style="color:var(--late)">${f1(canAmt)}M cancelled</span>`;
+  else if(op>.01){const ms=qs.filter(q=>me.log[q].o>.01).map(q=>monthEnd(q-1).split(' '));const until=ms.length>1&&ms[0][1]===ms[1][1]?ms[0][0]+' and '+ms[1][0]+' '+ms[1][1]:ms.map(x=>x.join(' ')).join(' and ');right=`<span style="color:var(--accent)">${f1(op)}M cancellable to ${until}</span>`}
+  else right='<span>no cancel window</span>';
+  const commit=`<div class="card"><div class="k">2 · Commit</div><div class="v">${f1(tot)}M${canQ?' and cancel '+f1(canAmt)+'M':''}</div>${lad}<div class="lt"><span>${f1(lock)}M locked</span>${right}</div></div>`;
+  const bet=`<div class="card amb"><div class="k">3 · The bet</div><div class="v">Short $${cu} · Long $${co}</div><div class="lt"><span>Commit at the ${ord(Math.round(cr*100))} percentile</span></div></div>`;
+  const trip=`<div class="card ${m.cancel?'red':''}"><div class="k">4 · Tripwire</div><div class="v">${m.trip}</div><div class="lt"><span>${m.act}</span></div></div>`;
   $('dec').innerHTML=plan+commit+bet+trip;
 
   // what happened
@@ -223,7 +217,7 @@ function render(){
   $('aL').hidden=!hind;
 
   // A: grouped bars per quarter
-  const qa=canQ?[...canQ,...qs]:qs;$('aS').textContent='Millions of chips for '+LIST(qa.map(QL))+'.';
+  const qa=canQ?[...canQ,...qs]:qs;
   const amax=Math.max(...qa.map(q=>Math.max(SF[q],me.log[q].g,DA[q])))*1.12,AW=320,AH=200,gw=(AW-20)/qa.length,ay=v=>AH-22-v/amax*(AH-40);
   let A='';qa.forEach((q,i)=>{const x0=14+i*gw,bw=Math.min(28,gw/4.5);const L=me.log[q];
     const bars=[[SF[q],'var(--late)'],[M[q],'var(--line)']];
@@ -234,6 +228,7 @@ function render(){
     if(hind)A+=`<line x1="${x0-4}" x2="${xc+bw+4}" y1="${ay(DA[q])}" y2="${ay(DA[q])}" stroke="var(--ink)" stroke-width="2.5"/><text x="${x0-2}" y="${ay(DA[q])-4}" style="fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:3px">${f1(DA[q])}</text>`;
     A+=`<text class="lbl" x="${x0}" y="${AH-4}">${QA[q]}</text>`});
   A+=`<line x1="8" x2="${AW-4}" y1="${ay(0)}" y2="${ay(0)}" stroke="var(--line)"/>`;
+  A+=`<text x="8" y="11">millions of chips</text>`;
   $('a').innerHTML=svg(AW,AH,A);
 
   // B: cost curve (forecast errors in the two quarters go together)
@@ -249,8 +244,6 @@ function render(){
     B+=`<circle cx="${bl+6+i*122}" cy="8" r="5" fill="${p[1]}"/><text class="lbl" x="${bl+15+i*122}" y="12" style="font-size:12px">${p[2]} ${f1(p[0])}M: ${m$(e)}</text>`});
   B+=`<text x="${(bl+BW)/2}" y="${BH-4}" text-anchor="middle">Chips for ${qs.map(q=>QA[q]).join(' and ')}, stock plus orders (M)</text>`;
   $('b').innerHTML=svg(BW,BH,B);
-  const dS=ecost(sf,mu,sd,cu,co).t-ecost(cho,mu,sd,cu,co).t;
-  $('bS').textContent=dS>=4?`Expected cost at each commitment level. Sales' number costs ${m$(dS)} more than the plan, before anyone knows the answer.`:`Expected cost at each commitment level. Sales' number sits near the bottom: as a bet it is fair. The risk is locking all of it.`;
 
   // C: sales accuracy, closed quarters
   const cl=[];for(let i=Math.max(0,m.t-6);i<m.t;i++)cl.push(i);
@@ -268,19 +261,19 @@ function render(){
   Dg+=`<line x1="${xi(nowQ)}" x2="${xi(nowQ)}" y1="${dy(56)}" y2="${DH-db}" stroke="var(--accent)" stroke-width="2"/>`;
   Dg+=`<path d="${lineOf(LTM,false)}" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="${lineOf(LTC,true)}" fill="none" stroke="var(--late)" stroke-width="2.2"/>`;
   EV.forEach((e,k)=>{const i=LTQ.indexOf(e[0]);if(!vis(i))return;const x=xi(e[0]),y=dy(LTM[i]),ly=k%2===0?14:30,anc=x>DW*.8?'end':'middle';Dg+=`<line x1="${x}" x2="${x}" y1="${ly+4}" y2="${y}" stroke="var(--ink)" stroke-width=".7" stroke-dasharray="2 3"/><circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/><text x="${anc==='end'?x+6:x}" y="${ly}" text-anchor="${anc}" style="fill:var(--ink)">${e[1]}</text>`});
+  Dg+=`<text x="${xi(nowQ)+6}" y="${dy(LTM[nowI])+15}" style="fill:var(--ink);font-weight:500">${LTM[nowI]}w</text><text x="${xi(nowQ)+6}" y="${dy(LTC[nowI])-6}" style="fill:var(--late);font-weight:500">${LTC[nowI]}w</text>`;
   $('d').innerHTML=svg(DW,DH,Dg);
-  $('dS').textContent=`Weeks from order to delivery. At ${QL(m.t)}: market average ${LTM[nowI]} weeks, our chip ${LTC[nowI]}.`+(hind?'':' Turn on "Show what happened" to see the rest.');
 }
 
 function renderReplay(){
-  const P=[['last','Plan to last year','Commit last year\'s sales. Never pad.'],['sales','Commit the sales number','Order what sales asks, all locked, netted against sales\' own forecast.'],['method','Correct, price, ladder','Plan to sell-through, size by the cost of each mistake, keep the top slice cancellable, cut on tripwires.']];
+  const P=[['last','Plan to last year','Commit last year\'s sales. Never pad.'],['sales','Commit sales\' number','Order what sales asks, all locked, netted against sales\' own forecast.'],['method','Correct, price, ladder','Plan to sell-through, size by the cost of each mistake, keep the top slice cancellable, cut on tripwires.']];
   const qs=[4,5,6,7,8,9,10,11,12,13,14,15];
   const mx=Math.max(...P.map(p=>Math.max(...qs.map(q=>R[p[0]].rows[q].inv)))),mn=Math.max(...P.map(p=>Math.max(...qs.map(q=>R[p[0]].rows[q].sh))));
   const W=320,H=170,z=H*mx/(mx+mn)*.92+6,sc=(H-12)/(mx+mn),bw=(W-8)/qs.length;
   const best=P.reduce((a,p)=>R[p[0]].tot<R[a[0]].tot?p:a,P[0])[0];
   $('rep').innerHTML=P.map(p=>{const r=R[p[0]];let g=`<line x1="0" x2="${W}" y1="${z}" y2="${z}" stroke="var(--line)"/>`;
     qs.forEach((q,i)=>{const x=4+i*bw,iv=r.rows[q].inv*sc,sh=r.rows[q].sh*sc;if(iv>.5)g+=`<rect x="${x}" y="${z-iv}" width="${bw-3}" height="${iv}" fill="var(--accent)"><title>${QA[q]}: ${f1(r.rows[q].inv)}M in stock</title></rect>`;if(sh>.5)g+=`<rect x="${x}" y="${z}" width="${bw-3}" height="${sh}" fill="var(--late)"><title>${QA[q]}: ${f1(r.rows[q].sh)}M short</title></rect>`;if(i%4===0)g+=`<text x="${x}" y="${H-1}">${QA[q]}</text>`});
-    return `<div class="pol ${p[0]===best?'best':''}"><h3>${p[1]}</h3><p>${p[2]}</p>${svg(W,H+4,g)}<div class="st">Short ${f1(r.su)}M chips · Peak stock ${m$(r.peak)} · Written off ${m$(r.wo)}</div><div class="tot">${m$(r.tot)} <span style="font-size:15px;color:var(--muted);font-family:var(--f-body);font-weight:500">cost of the cycle</span></div></div>`}).join('');
+    return `<div class="pol ${p[0]===best?'best':''}"><div class="ph"><h3>${p[1]}</h3><span class="tot">${m$(r.tot)}</span></div>${svg(W,H+4,g)}</div>`}).join('');
   const CW=1000,rowH=34,cm=Math.max(...P.map(p=>R[p[0]].tot));let c='';
   P.forEach((p,i)=>{const r=R[p[0]],y=i*rowH+4;let x=200;c+=`<text class="lbl" x="0" y="${y+17}">${p[1]}</text>`;
     [[r.cs,'var(--late)'],[r.ch,'var(--warn)'],[r.co,'var(--accent-soft)'],[r.wo,'var(--ink)']].forEach(s=>{const w=s[0]/cm*700;if(w>0){c+=`<rect x="${x}" y="${y}" width="${w}" height="24" fill="${s[1]}"${s[1]==='var(--accent-soft)'?' stroke="var(--accent)"':''}/>`;x+=w}});
