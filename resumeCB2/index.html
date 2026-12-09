@@ -45,9 +45,9 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
 .txt p{margin:0 0 6px;font-size:15px}
 .txt .more{font-size:14px;margin-top:8px;display:inline-block}
 
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:6px;align-items:stretch}
-.pair .badge{position:relative}
-.pair .badge img{position:absolute;inset:0;object-position:50% 60%}
+.grid2.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid2.g3 .wide{grid-column:1/-1}
+.grid2.g3>img:not(.wide){aspect-ratio:3/4}
 /* media kinds */
 .one{aspect-ratio:4/3}
 .tall{aspect-ratio:3/4;max-height:420px}
@@ -209,10 +209,11 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
   </section>
 
   <section class="st flip">
-    <div class="media grid2">
+    <div class="media grid2 g3">
       <img class="wide" src="img/iam-crowd.webp" alt="will.i.am speaking to the team" loading="lazy">
       <img src="img/iam-buds.webp" alt="Earbuds" loading="lazy" style="object-fit:contain;background:#fff">
       <img src="img/iam-watch.webp" alt="Smart watch" loading="lazy">
+      <img src="img/apple-badge.webp" alt="Apple badge with the name Ewgeni" loading="lazy" style="object-position:50% 60%">
     </div>
     <span class="dot"></span>
     <div class="txt">
@@ -234,8 +235,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
   </section>
 
   <section class="st flip feature">
-    <div class="media pair">
-      <span class="badge"><img src="img/apple-badge.webp" alt="Apple badge with the name Ewgeni" loading="lazy"></span>
+    <div class="media">
       <a class="video" href="https://www.youtube.com/watch?v=uSHyiZ05kZM&amp;t=30s" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/uSHyiZ05kZM?start=30&amp;autoplay=1"><span class="play"></span><span class="cap">At the factory, talking about the sensor</span></a>
     </div>
     <span class="dot"></span>
