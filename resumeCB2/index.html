@@ -45,6 +45,9 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
 .txt p{margin:0 0 6px;font-size:15px}
 .txt .more{font-size:14px;margin-top:8px;display:inline-block}
 
+.st.feature{row-gap:14px}
+.st.feature .media{grid-column:1/-1;grid-row:1;max-width:720px;justify-self:center;position:relative;z-index:1}
+.st.feature .dot,.st.feature .txt{grid-row:2}
 /* media kinds */
 .one{aspect-ratio:4/3}
 .tall{aspect-ratio:3/4;max-height:420px}
@@ -229,35 +232,20 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
     </div>
   </section>
 
-  <section class="st flip">
+  <section class="st flip feature">
     <div class="media">
       <a class="video" href="https://www.youtube.com/watch?v=uSHyiZ05kZM&amp;t=30s" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/uSHyiZ05kZM?start=30&amp;autoplay=1"><span class="play"></span><span class="cap">At the factory, talking about the sensor</span></a>
     </div>
     <span class="dot"></span>
     <div class="txt">
-      <span class="yr">2013</span>
-      <h2>A sensor for aerospace parts</h2>
-      <p>With MT Aerospace and Fraunhofer, I built a silicon sensor that tracks liquid flow inside a sealed mold, without X-rays.</p>
+      <span class="yr">2009 to 2014</span>
+      <h2>University in Germany</h2>
+      <p>I studied at the birthplace of Industry 4.0 and wrote the logic for the SmartFactory research line.</p>
+      <p>With MT Aerospace and Fraunhofer, I built a silicon sensor that tracks liquid flow inside a sealed mold, without X-rays. I was invited to the factory to talk about it.</p>
     </div>
   </section>
 
   <section class="st">
-    <div class="media draw"><svg viewBox="0 0 240 180" role="img" aria-label="Four cars at a four-way stop">
-      <rect x="95" y="0" width="50" height="180" fill="var(--bg)"/><rect x="0" y="65" width="240" height="50" fill="var(--bg)"/>
-      <g fill="var(--line)"><rect x="104" y="14" width="18" height="30" rx="4"/><rect x="118" y="136" width="18" height="30" rx="4"/><rect x="14" y="92" width="30" height="18" rx="4"/><rect x="196" y="70" width="30" height="18" rx="4"/></g>
-      <g fill="#d62828"><rect x="97" y="47" width="22" height="5"/><rect x="121" y="128" width="22" height="5"/><rect x="47" y="90" width="5" height="22"/><rect x="188" y="68" width="5" height="22"/></g>
-      <text x="200" y="160" text-anchor="middle">Who goes first?</text>
-    </svg></div>
-    <span class="dot"></span>
-    <div class="txt">
-      <span class="yr">2009</span>
-      <h2>University in Germany</h2>
-      <p>I liked logic problems, like four cars at a four-way stop. I studied at the birthplace of Industry 4.0 and wrote the logic for the SmartFactory research line.</p>
-      <a class="more" href="https://drive.google.com/file/d/1fOvVd4M4JEuqlHjQWS0UvTYGGnuwM9F4/view?usp=sharing" target="_blank" rel="noopener">My paper on historic supply chains</a>
-    </div>
-  </section>
-
-  <section class="st flip">
     <div class="media draw"><svg viewBox="0 0 240 180" role="img" aria-label="Map: Kyiv to Germany">
       <path d="M195 95 Q130 40 55 80" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>
       <path d="M55 80 l12 -9 l-1 13 z" fill="var(--line)"/>
