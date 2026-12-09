@@ -45,10 +45,6 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
 .txt p{margin:0 0 6px;font-size:15px}
 .txt .more{font-size:14px;margin-top:8px;display:inline-block}
 
-.doc{display:flex;align-items:center;gap:16px;padding:16px;border-radius:6px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
-.grid2 .doc.wide{aspect-ratio:auto}
-.doc .sheet{flex:none;width:52px;height:66px;background:var(--bg);border:2px solid var(--line);border-radius:3px 14px 3px 3px;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--line)}
-.doc small{display:block;font-weight:400;font-size:14px;color:var(--line);text-decoration:underline;margin-top:4px}
 /* media kinds */
 .one{aspect-ratio:4/3}
 .tall{aspect-ratio:3/4;max-height:420px}
@@ -91,9 +87,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
 
 @media (max-width:600px){
   .st.feature{row-gap:14px}
-  .doc{gap:10px;padding:12px;font-size:14px}
-  .doc .sheet{width:38px;height:48px;font-size:11px}
-  .st.feature .media{grid-column:1/-1;grid-row:1;max-width:none;position:relative;z-index:1}
+      .st.feature .media{grid-column:1/-1;grid-row:1;max-width:none;position:relative;z-index:1}
   .st.feature .dot,.st.feature .txt{grid-row:2}
   .wrap{padding:0 10px}
   .st{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);padding:26px 0}
@@ -171,7 +165,6 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
     <div class="media grid2">
       <img src="img/bose-4.webp" alt="Laptop with a heat map in a venue" loading="lazy">
       <img src="img/bose-2.webp" alt="Stacked Bose boxes in a warehouse" loading="lazy">
-      <a class="doc wide" href="https://drive.google.com/file/d/1tEGi1U03Hu4h1rPJJaCu1fV5R4Wsj3d5/view?usp=sharing" target="_blank" rel="noopener"><span class="sheet">PDF</span><span>The most complex project I led at Bose<small>Open the PDF</small></span></a>
     </div>
     <span class="dot"></span>
     <div class="txt">
@@ -275,8 +268,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
 
 <script>
 {
-  document.documentElement.classList.add('js');
-  // fill dot grids
+  document  // fill dot grids
   for (const g of document.querySelectorAll('[data-fill]')) {
     const n = +g.dataset.fill;
     g.innerHTML = '<i></i>'.repeat(n);
@@ -309,8 +301,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;back
 
   // start at the bottom
   let userMoved = false;
-  const toBottom = () => { if (!userMoved) window.scrollTo(0, document.documentElement.scrollHeight); };
-  if (!location.hash) {
+  const toBottom = () => { if (!userMoved) window.scrollTo(0, document  if (!location.hash) {
     toBottom();
     addEventListener('load', toBottom);
     document.querySelectorAll('img').forEach(im => im.addEventListener('load', toBottom));
